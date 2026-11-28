@@ -28,7 +28,12 @@ export default function Profile() {
         </div>
 
         <div className={styles.image}>
-          <Image src={profileImage} alt="理学療法士 行之内真人" width={268} height={318} />
+          <Image
+            src={profileImage}
+            alt="理学療法士 行之内真人"
+            width={268}
+            height={318}
+          />
         </div>
       </div>
     </Container>
