@@ -38,7 +38,7 @@
 
 .button {
     padding: 20px;
-    background-color: var(--brown);
+    background-color: var(--brown-text);
     color: white;
     border-radius: 5px;
     text-decoration: none;
@@ -55,4 +55,10 @@
         width: 100%;
         margin-bottom: 10px;
     }
+}
+
+/* 患者さんの言葉の引用（以前は h4 で表示していた） */
+.quote {
+  font-size: var(--heading4);
+  color: var(--brown-text);
 }

@@ -8,9 +8,9 @@ export default function Profile() {
     <Container>
       <div className={styles.container}>
         <div className={styles.text}>
-          <h4>
+          <p className={styles.quote}>
             「体重をかけても痛くないんです！ こんな経験は初めてしました！」
-          </h4>
+          </p>
           <p>
             当院が生まれたきっかけは、日々施術の方法を模索するなかで、劇的な症状の改善が見られた患者さんの一言でした。
           </p>
@@ -28,7 +28,12 @@ export default function Profile() {
         </div>
 
         <div className={styles.image}>
-          <Image src={profileImage} alt="profile" width={268} height={318} />
+          <Image
+            src={profileImage}
+            alt="理学療法士 行之内真人"
+            width={268}
+            height={318}
+          />
         </div>
       </div>
     </Container>

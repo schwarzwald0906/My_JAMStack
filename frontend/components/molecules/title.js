@@ -5,7 +5,7 @@ export default function Title({ digit, msg }) {
   return (
     <div className={styles.container}>
       <Square digit={digit} className={styles.item} />
-      <h4
+      <h3
         style={{
           marginLeft: '14px',
           marginTop: '3px',
@@ -13,7 +13,7 @@ export default function Title({ digit, msg }) {
         }}
       >
         {msg}
-      </h4>
+      </h3>
     </div>
   )
 }

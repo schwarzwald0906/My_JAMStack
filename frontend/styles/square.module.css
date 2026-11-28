@@ -42,6 +42,6 @@
 
 @media (max-width: 767px) {
   .squareOverlay {
-    font-size: var(--small-heading1);
+    font-size: var(--small-heading3);
   }
 }

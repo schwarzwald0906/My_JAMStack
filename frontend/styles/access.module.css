@@ -7,7 +7,6 @@
   transform: translateX(-50%);
   width: 100%;
   text-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
-  -webkit-text-stroke: 1px #707070;
 }
 
 .rectangle {
@@ -15,7 +14,7 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: rgba(255, 253, 253, 0.75);
+  background-color: rgba(255, 253, 253, 0.9);
   color: #fff;
 }
 
@@ -60,5 +59,29 @@
   .gridContainer {
     display: grid;
     gap: var(--space-jump);
+  }
+}
+
+/* WEB予約ボタン（料金・道順を見た人がそのまま予約できるように置く） */
+.reserve {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-sm) 0;
+}
+
+.reserveButton {
+  display: block;
+  width: min(100%, 480px);
+  padding: 20px;
+  background-color: var(--brown-text);
+  color: white;
+  border-radius: 5px;
+  text-align: center;
+  font-size: var(--heading4);
+}
+
+@media (hover: hover) {
+  .reserveButton:hover {
+    opacity: 0.85;
   }
 }

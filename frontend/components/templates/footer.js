@@ -12,7 +12,7 @@ export default function Footer() {
         <figure className={styles.image}>
           <Image
             src={icon}
-            alt="icon"
+            alt="FLUXUS LOCUS ロゴ"
             layout="fixed"
             width={150}
             height={150}
@@ -23,15 +23,18 @@ export default function Footer() {
           <br />
           <p className={styles.description}>
             {[
-              'TEL：070-8351-6230',
-              <br />,
+              'TEL：',
+              <a key="tel" className={styles.link} href="tel:07083516230">
+                070-8351-6230
+              </a>,
+              <br key="br1" />,
               '住所：神奈川県横浜市中区太田町６丁目８６ Opa Rivage705',
               <br />,
               '営業時間：9時30分～20時00分 水曜日 定休日',
             ]}
           </p>
           <br />
-          <p style={{ fontFamily: 'Agenda' }}>© 2023 FLUXUS LOCUS</p>
+          <p className={styles.copyright}>© 2023 FLUXUS LOCUS</p>
         </Container>
       </div>
     </footer>

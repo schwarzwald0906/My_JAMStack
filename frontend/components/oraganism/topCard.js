@@ -16,7 +16,7 @@ export default function TopCard({ imageSrc, imageAlt, content, title }) {
             />
           </figure>
         </div>
-        <h3 style={{ fonSize: 'var(--small-heading3)' }}>{title}</h3>
+        <h3>{title}</h3>
         <p>{content}</p>
       </div>
     </div>

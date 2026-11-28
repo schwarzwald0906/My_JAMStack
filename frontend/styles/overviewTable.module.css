@@ -7,3 +7,10 @@
 .table {
   width: 100%;
 }
+
+/* 電話番号・地図のリンク（本文と区別できるよう下線を付ける） */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

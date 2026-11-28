@@ -27,11 +27,11 @@ export default function PlanCard({
             <h3 className={utilStyle.center}>{title}</h3>
             <div style={{ padding: '5px 0px' }} />
             <div className={style.line}></div>
-            <h3 className={style.plan}>{firstPlan}</h3>
+            <p className={style.plan}>{firstPlan}</p>
             <div className={style.line}></div>
             {standardPlan !== '' && (
               <>
-                <h3 className={style.plan}>{standardPlan}</h3>
+                <p className={style.plan}>{standardPlan}</p>
                 <div className={style.line}></div>
               </>
             )}

@@ -14,9 +14,10 @@ export default function AboutCard({ imageSrc, imageAlt, content, title }) {
               sizes="(min-width: 1152px) 576px, (min-width: 768px) 50vw, 100vw"
             />
           </figure>
-          <h4>{title}
-          <p>{content}</p>
-          </h4>
+          <div>
+            <h3>{title}</h3>
+            <p>{content}</p>
+          </div>
         </div>
       </div>
     </div>

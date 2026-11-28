@@ -27,3 +27,12 @@
     margin: 24px 17px 14px 0;
   }
 }
+
+/* 以前は h1 で表示していたため、h1 と同じ見た目をここで指定する */
+/* （ページごとの h1 を 1 つにするため、ロゴは見出しにしない） */
+.logoText {
+  font-family: 'Agenda-Thin', 'Noto Sans CJK JP', sans-serif;
+  font-size: var(--heading1);
+  font-weight: normal;
+  color: var(--brown);
+}

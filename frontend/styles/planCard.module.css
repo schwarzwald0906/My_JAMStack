@@ -22,10 +22,13 @@
   background-color: var(--dark-gray);
 }
 
+/* 料金は見出しではなく本文として扱い、本文より一段大きく濃く表示する */
 .plan {
-  padding: 0px 20px;
+  padding: 0.3em 20px;
   text-align: left;
   align-items: left;
+  font-size: var(--heading4);
+  color: var(--black);
 }
 
 @media (min-width: 768px) {
