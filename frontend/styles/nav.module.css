@@ -1,6 +1,7 @@
-/* ナビは項目が多いので、 1024px 未満はメニューボタンにまとめる */
+/* ナビは項目と電話番号が多いので、1200px 未満はメニューボタンにまとめる */
 
 .link {
+  white-space: nowrap;
   color: var(--text);
   font-size: var(--fs-small);
   transition: color 0.2s;
@@ -28,8 +29,24 @@
   background: var(--brand-dark);
 }
 
+/* 電話番号：デスクトップはヘッダーに、スマホ・タブレットはメニューの中に出す */
 .tel {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tel svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (hover: hover) {
@@ -39,7 +56,7 @@
 }
 
 /* ===== デスクトップ ===== */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .btn {
     display: none;
   }
@@ -55,10 +72,22 @@
     align-items: center;
     gap: 24px;
   }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* 電話番号を WEB予約 の左に置く */
+  .tel {
+    order: -1;
+    font-size: var(--fs-body);
+  }
 }
 
 /* ===== タブレット・スマホ ===== */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   /* メニューボタン：以前のデザインと同じ、ヘッダーの上端に付いた茶色の四角に白い細線 */
   .btn {
     position: relative;

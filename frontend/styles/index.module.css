@@ -17,6 +17,33 @@
 }
 
 /* ===== ヒーロー ===== */
+/* 「駅から徒歩 5 分」は来院を決める大事な情報なので、見出しの上でもはっきり読める大きさに */
+.placeBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2d8cc;
+  color: var(--brand-dark);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.placeBadge svg {
+  flex: 0 0 auto;
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: var(--brand-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .heroLead {
   font-size: var(--fs-lead);
 }
@@ -31,8 +58,13 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 24px;
   width: 100%;
-  max-width: 880px;
+  max-width: 1040px;
   margin: 0 auto;
+}
+
+/* 項目が奇数のとき、最後の 1 つは 2 列分に広げて空きをなくす */
+.worries li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .worries li {
@@ -370,5 +402,231 @@
 
   .stepTitle {
     font-size: var(--fs-body-l);
+  }
+}
+
+/* ===== お客様の声（本人の言葉） ===== */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+  padding: 24px 28px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.review blockquote p {
+  position: relative;
+  padding-left: 28px;
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--heading);
+}
+
+.review blockquote p::before {
+  content: '“';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: #b9a58d;
+}
+
+.review figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.review figcaption a {
+  color: var(--brand-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.center {
+  align-self: center;
+}
+
+@media (max-width: 767px) {
+  .reviews {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .review {
+    padding: 18px 20px;
+  }
+
+  .center {
+    align-self: stretch;
+  }
+}
+
+/* ===== 料金の目安 ===== */
+.priceBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 32px;
+  border: 1px solid #ecd9a6;
+  border-radius: 12px;
+  background: #fff8e6;
+  text-align: center;
+}
+
+.priceMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.priceLabel {
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.priceValue {
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.priceValue b {
+  margin: 0 2px;
+  font-size: 2.75rem;
+  line-height: 1.2;
+  color: var(--brand-dark);
+}
+
+.priceNote {
+  color: var(--muted);
+}
+
+.priceNote b {
+  color: var(--brand-text);
+}
+
+@media (max-width: 767px) {
+  .priceBox {
+    padding: 24px 20px;
+  }
+
+  .priceValue b {
+    font-size: 2.25rem;
+  }
+
+  .priceBox > a {
+    align-self: stretch;
+  }
+}
+
+/* ===== よくある質問 ===== */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faqItem {
+  border-radius: 8px;
+  background: #fff;
+}
+
+.faqItem summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 14px 52px 14px 18px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--heading);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 開閉の印（＋ / －） */
+.faqItem summary::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--brand-text);
+}
+
+.faqItem[open] summary::after {
+  content: '−';
+}
+
+.faqQ {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: var(--fs-small);
+}
+
+.faqItem p {
+  padding: 0 20px 18px 64px;
+  color: var(--text);
+}
+
+@media (max-width: 767px) {
+  .faqItem summary {
+    gap: 10px;
+    padding: 12px 44px 12px 14px;
+  }
+
+  .faqItem summary::after {
+    right: 14px;
+  }
+
+  .faqQ {
+    width: 28px;
+    height: 28px;
+  }
+
+  .faqItem p {
+    padding: 0 16px 16px 52px;
   }
 }

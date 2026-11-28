@@ -6,6 +6,7 @@ import Meta from 'components/templates/meta'
 import SectionHeading from 'components/ui/sectionHeading'
 import CtaBand from 'components/ui/ctaBand'
 import { contact } from 'lib/constants'
+import { BEAUTY_PRICES, STANDARD_PRICES, yen } from 'lib/prices'
 
 // 冒頭の写真は、以前アクセスページで使っていたもの
 import planEyeCatch from 'public/images/access/access-eyecatch.webp'
@@ -14,12 +15,6 @@ import trainingPlan from 'public/images/plan/trainingPlan.webp'
 import beautyPlan from 'public/images/plan/beautyPlan.webp'
 
 // 料金はここだけで管理する（カードと一覧表の両方で使う）
-const STANDARD_PRICES = {
-  first60: 9800,
-  first90: 12000,
-  normal60: 12000,
-  normal90: 15000,
-}
 
 const PRICE_COLUMNS = [
   { key: 'first60', label: '初回 60分' },
@@ -50,7 +45,7 @@ const plans = [
     target: '内側からスリムに',
     image: beautyPlan,
     alt: '美容プラン：うつ伏せで背中をケアしている様子',
-    prices: { normal90: 18000 },
+    prices: BEAUTY_PRICES,
     desc: '深部筋膜までケア。全身のリンパケア・インナーマッスルトレーニング・痛くない小顔ケアが受けられる、90分の特別なアプローチです。着替えは不要です。',
   },
 ]
@@ -73,8 +68,6 @@ const symptoms = [
   '骨折後の後遺症',
   '神経痛',
 ]
-
-const yen = (n) => n.toLocaleString('ja-JP')
 
 const DURATIONS = [60, 90]
 
