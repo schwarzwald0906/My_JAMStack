@@ -1,0 +1,41 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 150;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .tel,
+  .reserve {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .tel {
+    border: 1px solid var(--brand);
+    color: var(--brand-text);
+    font-size: var(--fs-small);
+  }
+
+  .reserve {
+    background: var(--brand-text);
+    color: #fff;
+  }
+}

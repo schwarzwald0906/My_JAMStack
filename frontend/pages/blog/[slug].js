@@ -1,71 +1,128 @@
-import Container from 'components/container'
+import Image from 'next/image'
+import Link from 'next/link'
+import styles from 'styles/blog.module.css'
+import ui from 'styles/ui.module.css'
 import PostBody from 'components/post-body'
 import ConvertBody from 'components/templates/convertBody'
-import PostCategories from 'components/templates/postCategories'
-import PostHeader from 'components/templates/postHeader'
-import {
-  TwoColumn,
-  TwoColumnMain,
-  TwoColumnSidebar,
-} from 'components/templates/twoColumn'
+import ConvertDate from 'components/atom/convertDate'
+import Meta from 'components/templates/meta'
+import Sidebar from 'components/blog/sidebar'
+import Toc from 'components/blog/toc'
 import { getPostBySlug, getAllSlugs } from 'lib/api'
-import Image from 'next/image'
-import { eyecatchLocal } from 'lib/constants'
+import { eyecatchLocal, contact } from 'lib/constants'
 import { getPlaiceholder } from 'plaiceholder'
 import { prevNextPost } from 'lib/prevNextPost'
-import Pagination from 'components/oraganism/pagination'
-import Meta from 'components/templates/meta'
+import { hasManualToc, makeExcerpt, makeToc, splitIntro } from 'lib/blog'
 
 export default function Post({
   title,
+  description,
   publish,
-  content,
+  intro,
+  body,
+  toc,
   eyecatch,
-  categories,
-  smallCategories,
+  category,
   prevPost,
   nextPost,
+  recentPosts,
 }) {
   return (
-    <Container>
-      <Meta pageTitle="ブログ詳細" pageDesc="記事の詳細" />
-      <article>
-        <PostHeader title={title} subtitle="Blog Article" publish={publish} />
-        <figure>
-          <Image
-            key={eyecatch.url}
-            src={eyecatch.url}
-            alt=""
-            layout="responsive"
-            width={eyecatch.width}
-            height={eyecatch.height}
-            sizes="(min-width:1152px) 1152px,100vw"
-            priority
-            placeholder="blur"
-            blurDataURL={eyecatch.blurDataURL}
-          />
-        </figure>
-        <TwoColumn>
-          <TwoColumnMain>
-            <PostBody variant="article">
-              <ConvertBody contentHTML={content} />
-            </PostBody>
-          </TwoColumnMain>
-          <TwoColumnSidebar>
-            <PostCategories
-              categories={categories}
-              smallCategories={smallCategories}
+    <>
+      <Meta pageTitle={title} pageDesc={description} />
+      <div className={ui.container}>
+        <nav className={styles.breadcrumb} aria-label="パンくずリスト">
+          <ol>
+            <li>
+              <Link href="/">ホーム</Link>
+            </li>
+            <li>
+              <Link href="/blog">ブログ</Link>
+            </li>
+            {category && (
+              <li>
+                <Link href={`/blog/category/${category.slug}`}>
+                  {category.name}
+                </Link>
+              </li>
+            )}
+          </ol>
+        </nav>
+      </div>
+
+      <div className={`${ui.container} ${styles.layout}`}>
+        <article className={styles.article}>
+          <header className={styles.articleHead}>
+            {category && (
+              <Link
+                className={styles.badge}
+                href={`/blog/category/${category.slug}`}
+              >
+                {category.name}
+              </Link>
+            )}
+            <h1 className={styles.articleTitle}>{title}</h1>
+            {publish && (
+              <p className={styles.date}>
+                公開日 <ConvertDate dateISO={publish} />
+              </p>
+            )}
+          </header>
+
+          <figure className={styles.eyecatch}>
+            <Image
+              key={eyecatch.url}
+              src={eyecatch.url}
+              alt=""
+              width={eyecatch.width}
+              height={eyecatch.height}
+              sizes="(min-width: 1024px) 720px, 100vw"
+              priority
+              placeholder="blur"
+              blurDataURL={eyecatch.blurDataURL}
             />
-          </TwoColumnSidebar>
-        </TwoColumn>
-        <Pagination
-          prevText={prevPost.title}
-          prevUrl={`/blog/${prevPost.slug}`}
-          nextText={nextPost.title}
-          nextUrl={`/blog/${nextPost.slug}`}
-        />
-      </article>
-    </Container>
+          </figure>
+
+          <PostBody variant="article">
+            {intro && <ConvertBody contentHTML={intro} />}
+            <Toc items={toc} />
+            <ConvertBody contentHTML={body} />
+          </PostBody>
+
+          <section className={styles.articleCta} aria-label="ご予約のご案内">
+            <p className={styles.articleCtaTitle}>痛みや不調でお悩みの方へ</p>
+            <p>
+              理学療法士が触診で痛みの原因を特定し、根本から施術します。横浜・桜木町駅から徒歩5分。
+            </p>
+            <div className={ui.buttons}>
+              <a className={ui.primary} href={contact.reserveUrl}>
+                WEB予約する
+              </a>
+              <Link className={ui.secondary} href="/plan">
+                プラン・料金を見る
+              </Link>
+            </div>
+          </section>
+
+          <nav className={styles.prevNext} aria-label="前後の記事">
+            {prevPost.slug && (
+              <Link className={styles.prev} href={`/blog/${prevPost.slug}`}>
+                <span className={styles.prevNextLabel}>‹ 前の記事</span>
+                {prevPost.title}
+              </Link>
+            )}
+            {nextPost.slug && (
+              <Link className={styles.next} href={`/blog/${nextPost.slug}`}>
+                <span className={styles.prevNextLabel}>次の記事 ›</span>
+                {nextPost.title}
+              </Link>
+            )}
+          </nav>
+        </article>
+
+        <Sidebar recentPosts={recentPosts} />
+      </div>
+    </>
   )
 }
 
@@ -83,26 +140,43 @@ export async function getStaticProps(context) {
 
   if (!post) {
     return { notFound: true }
-  } else {
-    const eyecatch = post.eyecatch ?? eyecatchLocal
+  }
 
-    const { base64 } = await getPlaiceholder(eyecatch.url)
-    eyecatch.blurDataURL = base64
+  const eyecatch = { ...(post.eyecatch ?? eyecatchLocal) }
+  const { base64 } = await getPlaiceholder(eyecatch.url)
+  eyecatch.blurDataURL = base64
 
-    const allSlugs = await getAllSlugs()
-    const [prevPost, nextPost] = prevNextPost(allSlugs, slug)
+  const allSlugs = await getAllSlugs()
+  const [prevPost, nextPost] = prevNextPost(allSlugs, slug)
+  const recentPosts = allSlugs
+    .filter((p) => p.slug !== slug)
+    .slice(0, 3)
+    .map(({ slug, title, eyecatch }) => ({
+      slug,
+      title,
+      eyecatch: eyecatch ? { url: eyecatch.url } : null,
+    }))
 
-    return {
-      props: {
-        title: post.title,
-        publish: post.publishDate,
-        content: post.content,
-        eyecatch: eyecatch,
-        categories: post.categories,
-        smallCategories: post.smallcategories,
-        prevPost: prevPost,
-        nextPost: nextPost,
-      },
-    }
+  const content = post.content ?? ''
+  const manualToc = hasManualToc(content)
+  const [intro, body] = manualToc ? ['', content] : splitIntro(content)
+  const category = Array.isArray(post.categories)
+    ? post.categories[0]
+    : post.categories
+
+  return {
+    props: {
+      title: post.title,
+      description: makeExcerpt(content),
+      publish: post.publishDate ?? null,
+      intro,
+      body,
+      toc: manualToc ? [] : makeToc(content),
+      eyecatch,
+      category: category ? { name: category.name, slug: category.slug } : null,
+      prevPost: { title: prevPost.title, slug: prevPost.slug },
+      nextPost: { title: nextPost.title, slug: nextPost.slug },
+      recentPosts,
+    },
   }
 }

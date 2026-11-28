@@ -1,35 +1,49 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
 import styles from 'styles/nav.module.css'
+import { contact } from 'lib/constants'
+
+const items = [
+  { href: '/', label: 'ホーム' },
+  { href: '/about', label: 'FLUXUS LOCUSについて' },
+  { href: '/plan', label: 'プラン・料金' },
+  { href: '/access', label: 'アクセス' },
+  { href: '/blog', label: 'ブログ' },
+]
+
+function isCurrent(pathname, href) {
+  return href === '/' ? pathname === '/' : pathname.startsWith(href)
+}
 
 export default function Nav() {
   const [navIsOpen, setNavIsOpen] = useState(false)
+  const { pathname, events } = useRouter()
 
-  const toggleNav = () => {
-    setNavIsOpen((prev) => !prev)
-  }
+  // ページを移ったらメニューを閉じる
+  useEffect(() => {
+    const close = () => setNavIsOpen(false)
+    events.on('routeChangeStart', close)
+    return () => events.off('routeChangeStart', close)
+  }, [events])
 
-  const closeNav = () => {
-    setNavIsOpen(false)
-  }
+  // メニューを開いている間は背景をスクロールさせない
+  useEffect(() => {
+    document.body.style.overflow = navIsOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [navIsOpen])
 
   return (
-    <nav className={navIsOpen ? styles.open : styles.close}>
-      {navIsOpen && (
-        <style jsx global>{`
-          @media (max-width: 767px) {
-            body {
-              overflow: hidden;
-              position: fixed;
-              width: 100%;
-            }
-          }
-        `}</style>
-      )}
-
+    <nav
+      className={navIsOpen ? styles.open : styles.close}
+      aria-label="グローバルナビ"
+    >
       <button
+        type="button"
         className={styles.btn}
-        onClick={toggleNav}
+        onClick={() => setNavIsOpen((prev) => !prev)}
         aria-label={navIsOpen ? 'メニューを閉じる' : 'メニューを開く'}
         aria-expanded={navIsOpen}
         aria-controls="global-nav-list"
@@ -37,38 +51,29 @@ export default function Nav() {
         <span className={styles.bar}></span>
       </button>
 
-      <ul className={styles.list} id="global-nav-list">
-        <li>
-          <Link legacyBehavior href="/">
-            <a onClick={closeNav}>ホーム</a>
-          </Link>
-        </li>
-        <li>
-          <Link legacyBehavior href="/about">
-            <a onClick={closeNav}>FLUXUS LOCUSについて</a>
-          </Link>
-        </li>
-        <li>
-          <Link legacyBehavior href="/plan">
-            <a onClick={closeNav}>プラン・料金</a>
-          </Link>
-        </li>
-        <li>
-          <Link legacyBehavior href="/access">
-            <a onClick={closeNav}>アクセス</a>
-          </Link>
-        </li>
-        <li>
-          <Link legacyBehavior href="/blog">
-            <a onClick={closeNav}>ブログ</a>
-          </Link>
-        </li>
-        <li>
-          <a onClick={closeNav} href="https://fluxus-locus.net/pcreserve.php">
+      <div className={styles.panel} id="global-nav-list">
+        <ul className={styles.list}>
+          {items.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className={styles.link}
+                aria-current={isCurrent(pathname, href) ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.actions}>
+          <a className={styles.reserve} href={contact.reserveUrl}>
             WEB予約
           </a>
-        </li>
-      </ul>
+          <a className={styles.tel} href={contact.telHref}>
+            電話 {contact.tel}
+          </a>
+        </div>
+      </div>
     </nav>
   )
 }

@@ -1,11 +1,23 @@
 .list {
   display: flex;
-  gap: 1.5em;
-  font-size: var(--icon-size, 24px);
-  color: var(--brown);
+  gap: 8px;
+}
+
+.list a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--brand);
+  font-size: 24px;
+}
+
+.list a:hover {
+  color: var(--brand-text);
 }
 
 .item {
-  width: var(--heading1);
-  height: var(--heading1);
+  width: 24px;
+  height: 24px;
 }

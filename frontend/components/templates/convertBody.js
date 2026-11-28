@@ -1,6 +1,7 @@
 import parse from 'html-react-parser'
 import Image from 'next/image'
 import { siteMeta } from 'lib/constants'
+import imageLoader from 'lib/imageLoader'
 
 const SITE_ORIGIN = new URL(siteMeta.siteUrl).origin
 
@@ -23,15 +24,29 @@ export default function ConvertBody({ contentHTML }) {
   const contentReact = parse(contentHTML, {
     replace: (node) => {
       if (node.name === 'img') {
-        const { src, alt, width, height } = node.attribs
+        const { src, alt = '', width, height } = node.attribs
+        // 幅・高さの入っていない画像（他のサービスから貼り付けたもの）は next/image に渡せないので、
+        // 縮小した URL だけ作ってそのまま表示する
+        if (!width || !height) {
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={imageLoader({ src, width: 1440 })}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              style={{ width: '100%', height: 'auto' }}
+            />
+          )
+        }
         return (
           <Image
-            layout="responsive"
             src={src}
-            width={width}
-            height={height}
+            width={Number(width)}
+            height={Number(height)}
             alt={alt}
-            sizes="(min-width:768px)768px,100vw"
+            sizes="(min-width: 1024px) 720px, 100vw"
+            style={{ width: '100%', height: 'auto' }}
           />
         )
       }

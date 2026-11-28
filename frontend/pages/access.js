@@ -1,18 +1,47 @@
-import Container from 'components/container'
-import PostBody from 'components/post-body'
-import AccessCard from 'components/oraganism/accessCard'
-import utilStyles from 'styles/utils.module.css'
-import styles from 'styles/access.module.css'
 import Image from 'next/image'
-
-import navi1 from 'public/images/access/navi1.jpg'
-import navi2 from 'public/images/access/navi2.jpg'
-import navi3 from 'public/images/access/navi3.jpg'
-import navi4 from 'public/images/access/navi4.png'
-import navi5 from 'public/images/access/navi5.jpeg'
-import accessEyeCatch from 'public/images/access/access-eyecatch.jpg'
-import OverviewTable from 'components/oraganism/overviewTable'
+import ui from 'styles/ui.module.css'
+import styles from 'styles/access.module.css'
 import Meta from 'components/templates/meta'
+import PageIntro from 'components/ui/pageIntro'
+import SectionHeading from 'components/ui/sectionHeading'
+import { contact } from 'lib/constants'
+
+import navi1 from 'public/images/access/navi1.webp'
+import navi2 from 'public/images/access/navi2.webp'
+import navi3 from 'public/images/access/navi3.webp'
+import navi4 from 'public/images/access/navi4.webp'
+import navi5 from 'public/images/access/navi5.webp'
+
+const route = [
+  {
+    image: navi2,
+    alt: '桜木町駅 新南口の改札を出たところ',
+    text: '新南口の改札を出たら、左へ道なりに歩きます。',
+  },
+  {
+    image: navi3,
+    alt: '横断歩道の先にある弁天橋',
+    text: '横断歩道を渡り、右側の弁天橋を渡ります。',
+  },
+  {
+    image: navi4,
+    alt: 'ファミリーマートと日本酒バルの並び',
+    text: '右手にファミリーマートが見えてきます。その先の日本酒バル Clare さんの隣が入口です。',
+  },
+  {
+    image: navi5,
+    alt: '入口のインターホン（705 を押す）',
+    text: '入口のインターホンで「705」を押してください。',
+  },
+]
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+    </svg>
+  )
+}
 
 export default function Access() {
   return (
@@ -21,72 +50,92 @@ export default function Access() {
         pageTitle="アクセス"
         pageDesc="所在地・営業時間及び桜木町駅からの道順"
       />
-      <figure className={styles.figure}>
-        <Image
-          src={accessEyeCatch}
-          alt=""
-          layout="responsive"
-          objectPosition="top"
-          objectFit="cover"
-          priority
-          placeholder="blur"
-          style={{ transition: '0.2s' }}
-          quality={5}
-        />
-      </figure>
-      <div className={styles.hero}>
-        <div className={styles.rectangle}>
-          <h1 className={styles.title}>アクセス・営業時間</h1>
-        </div>
-      </div>
-      <div style={{ backgroundColor: 'var(--light-pink)' }}>
-        <Container>
-          <OverviewTable />
-        </Container>
-      </div>
-      <div style={{ backgroundColor: 'var(--light-gray)' }}>
-        <Container>
-          <h2 className={utilStyles.center}>桜木町駅新南口からの道順</h2>
-          <p style={{ padding: '10px 0px' }}>※新南口からが便利です</p>
-          <PostBody>
-            <div className={styles.gridContainer}>
-              <AccessCard
-                imageSrc={navi1}
-                imageAlt="周辺の地図。赤丸が当院の位置"
-                content="地図の赤丸が当院です"
-              />
-              <AccessCard
-                imageSrc={navi2}
-                imageAlt="桜木町駅 新南口の改札を出たところ"
-                content="桜木町駅の新南口から改札を出たら、左へ道なりに歩きます"
-              />
-              <AccessCard
-                imageSrc={navi3}
-                imageAlt="横断歩道の先にある弁天橋"
-                content="横断歩道を渡り、右側の弁天橋を渡ります"
-              />
-              <AccessCard
-                imageSrc={navi4}
-                imageAlt="ファミリーマートと日本酒バル Clare の隣にある建物の入口"
-                content="右手にFamily Martが見えてきます。その先の日本酒バルClareさんの隣が入口です"
-              />
-              <AccessCard
-                imageSrc={navi5}
-                imageAlt="入口のインターホン（705 を押す）"
-                content="入口まで来たら、インターホンで705と押してください"
-              />
+      <PageIntro
+        eyebrow="ACCESS"
+        title="アクセス・営業時間"
+        lead="桜木町駅 新南口から徒歩5分。馬車道駅からも歩けます。"
+      />
+
+      <section className={styles.overview}>
+        <div className={`${ui.container} ${styles.overviewInner}`}>
+          <div className={styles.info}>
+            <dl className={styles.table}>
+              <dt>施術院</dt>
+              <dd>FLUXUS LOCUS（フラクサス ローカス）</dd>
+              <dt>営業時間</dt>
+              <dd className={styles.strong}>{contact.hours}</dd>
+              <dt>定休日</dt>
+              <dd>{contact.holiday}</dd>
+              <dt>電話番号</dt>
+              <dd>
+                <a className={styles.link} href={contact.telHref}>
+                  {contact.tel}
+                </a>
+              </dd>
+              <dt>最寄り駅</dt>
+              <dd>
+                京浜東北線 桜木町駅（新南口）
+                <br />
+                みなとみらい線 馬車道駅
+              </dd>
+              <dt>住所</dt>
+              <dd>{contact.address}</dd>
+            </dl>
+            <div className={ui.buttons}>
+              <a className={ui.primary} href={contact.reserveUrl}>
+                WEB予約する
+              </a>
+              <a className={ui.secondary} href={contact.telHref}>
+                <PhoneIcon />
+                {contact.tel}
+              </a>
             </div>
-          </PostBody>
-          <div className={styles.reserve}>
-            <a
-              className={styles.reserveButton}
-              href="https://fluxus-locus.net/pcreserve.php"
-            >
-              WEB予約はこちら
-            </a>
           </div>
-        </Container>
-      </div>
+          <figure className={styles.map}>
+            <Image
+              src={navi1}
+              alt="周辺の地図。赤丸が当院の位置"
+              sizes="(min-width: 768px) 560px, 100vw"
+              placeholder="blur"
+              priority
+            />
+            <figcaption>
+              <span>地図の赤丸が当院です</span>
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Googleマップで開く
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className={ui.soft}>
+        <div className={`${ui.container} ${ui.stack}`}>
+          <SectionHeading eyebrow="ROUTE">
+            桜木町駅 新南口からの道順
+          </SectionHeading>
+          <ol className={styles.route}>
+            {route.map((r, i) => (
+              <li key={r.alt} className={styles.routeItem}>
+                <div className={styles.routeImage}>
+                  <Image
+                    src={r.image}
+                    alt={r.alt}
+                    fill
+                    sizes="(min-width: 768px) 270px, 100vw"
+                  />
+                  <span className={styles.routeNo}>{i + 1}</span>
+                </div>
+                <p>{r.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
     </>
   )
 }

@@ -1,0 +1,310 @@
+/* サイト共通の部品（セクション・見出し・ボタン・予約の帯） */
+
+/* ===== 幅 ===== */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.narrow {
+  composes: container;
+  max-width: calc(var(--text-width) + var(--gutter) * 2);
+}
+
+/* ===== セクション（白と薄いベージュを交互に） ===== */
+.section {
+  padding: var(--section-y) 0;
+}
+
+.soft {
+  composes: section;
+  background: var(--bg-soft);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@media (max-width: 767px) {
+  .stack {
+    gap: 24px;
+  }
+}
+
+/* ===== セクション見出し（英字の小見出し + 日本語の見出し） ===== */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.headingStart {
+  composes: heading;
+  text-align: left;
+}
+
+.eyebrow {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  color: var(--brand-text);
+}
+
+.title {
+  font-size: var(--fs-h2);
+}
+
+.pageTitle {
+  font-size: var(--fs-h1);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* ===== ボタン ===== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.primary {
+  composes: button;
+  background: var(--brand-text);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--brand-dark);
+}
+
+.secondary {
+  composes: button;
+  background: #fff;
+  color: var(--brand-text);
+  border: 1px solid var(--brand);
+  font-weight: 500;
+}
+
+.secondary:hover {
+  background: var(--bg-soft);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .buttons > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* ===== ページ冒頭の帯（ access ・ plan ・ blog） ===== */
+.intro {
+  background: var(--bg-soft);
+  padding: 56px 0;
+}
+
+.introInner {
+  composes: container;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .intro {
+    padding: 28px 0;
+  }
+}
+
+/* ===== 写真と文字を左右に分けるヒーロー（ TOP ・ about） ===== */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--bg-soft);
+}
+
+.heroText {
+  flex: 1 1 50%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 64px 56px 64px var(--gutter);
+}
+
+.heroTextInner {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.heroImage {
+  position: relative;
+  flex: 1 1 50%;
+  min-height: 420px;
+}
+
+.heroImage img {
+  object-fit: cover;
+}
+
+.heroTall {
+  composes: hero;
+  min-height: 560px;
+}
+
+.heroShort {
+  composes: hero;
+  min-height: 400px;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+  }
+
+  .heroText {
+    padding: 28px var(--gutter) 36px;
+  }
+
+  /* 中身が absolute の画像だけなので、幅を明示しないと高さが 0 になる */
+  .heroImage {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .heroShort .heroImage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .heroTall,
+  .heroShort {
+    min-height: 0;
+  }
+}
+
+.catch {
+  font-size: var(--fs-catch);
+  line-height: 1.6;
+}
+
+.place {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--brand-text);
+  letter-spacing: 0.06em;
+}
+
+.name {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* ===== ページ最後の予約の帯 ===== */
+.cta {
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 72px 0;
+}
+
+.ctaInner {
+  composes: container;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ctaTitle {
+  color: #fff;
+  font-size: 1.625rem;
+}
+
+.ctaNote {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  color: #e9e3dc;
+}
+
+.ctaPrimary {
+  composes: button;
+  background: var(--accent-yellow);
+  color: var(--heading);
+}
+
+.ctaPrimary:hover {
+  background: #f0dca6;
+}
+
+.ctaSecondary {
+  composes: button;
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: 500;
+}
+
+.ctaSecondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 767px) {
+  .cta {
+    padding: 48px 0;
+  }
+
+  .ctaTitle {
+    font-size: 1.25rem;
+  }
+}
+
+/* ===== 番号付きの角丸バッジ ===== */
+.number {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .number {
+    width: 30px;
+    height: 30px;
+    font-size: 0.875rem;
+  }
+}

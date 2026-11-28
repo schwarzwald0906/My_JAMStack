@@ -1,87 +1,167 @@
-/* 共通スタイル */
-.hero {
-  background-position: center;
-  background-size: cover;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+.overview {
+  padding: 56px 0 var(--section-y);
 }
 
-.rectangle {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: rgba(255, 253, 253, 0.9);
-  color: #fff;
-}
-
-.title {
-  font-size: var(--heading2);
-  color: var(--brown);
-  text-align: center;
-  font-family: 'Agenda-Thin';
-}
-
-/* デスクトップ */
-@media (min-width: 768px) {
-  .hero {
-    top: 75%;
-    height: 14px;
-  }
-
-  .rectangle {
-    padding: 20px 20px 20px 75px;
-  }
-
-  .gridContainer {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-jump);
-    margin-top: var(--space-xs);
-    margin-bottom: var(--space-lg);
-  }
-}
-
-/* モバイル */
-@media (max-width: 767px) {
-  .hero {
-    top: 290px;
-    height: 31px;
-  }
-
-  .rectangle {
-    padding: 10px 15px;
-  }
-
-  .gridContainer {
-    display: grid;
-    gap: var(--space-jump);
-  }
-}
-
-/* WEB予約ボタン（料金・道順を見た人がそのまま予約できるように置く） */
-.reserve {
+.overviewInner {
   display: flex;
-  justify-content: center;
-  padding: var(--space-sm) 0;
+  flex-wrap: wrap;
+  gap: 40px;
 }
 
-.reserveButton {
+.info {
+  flex: 1 1 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+
+.table dt,
+.table dd {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table dt {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
+.strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.map img {
   display: block;
-  width: min(100%, 480px);
-  padding: 20px;
-  background-color: var(--brown-text);
-  color: white;
-  border-radius: 5px;
-  text-align: center;
-  font-size: var(--heading4);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
-@media (hover: hover) {
-  .reserveButton:hover {
-    opacity: 0.85;
+.map figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.map figcaption a {
+  color: var(--brand-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.routeItem {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.routeItem p {
+  padding: 16px 18px 20px;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.routeImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.routeImage img {
+  object-fit: cover;
+}
+
+.routeNo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-text);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 1023px) {
+  .route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .overview {
+    padding-top: 24px;
+  }
+
+  .overviewInner {
+    gap: 20px;
+  }
+
+  .table {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .table dt,
+  .table dd {
+    padding: 12px 0;
+  }
+
+  .route {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .routeImage {
+    aspect-ratio: 16 / 9;
   }
 }
