@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next export",
+    "build": "next build && next export && node scripts/generate-sitemap.mjs",
     "start": "next start -p 9000",
+    "test": "node --test lib/",
     "lint": "eslint --ext .js,.jsx ./**/*",
     "lint:fix": "eslint --ext .js,.jsx ./**/*",
     "format": "prettier --write --ignore-path .gitignore './**/*.{js,jsx,ts,tsx,json,css}'"
