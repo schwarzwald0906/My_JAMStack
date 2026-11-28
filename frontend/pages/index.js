@@ -6,7 +6,8 @@ import Meta from 'components/templates/meta'
 import SectionHeading from 'components/ui/sectionHeading'
 import CtaBand from 'components/ui/ctaBand'
 import TopPageFigure from 'components/oraganism/topPageFigure'
-import { contact } from 'lib/constants'
+import { contact, siteMeta } from 'lib/constants'
+import { localBusinessJsonLd, websiteJsonLd } from 'lib/seo'
 import { STANDARD_PRICES, yen } from 'lib/prices'
 
 import homeEyeCatch from 'public/images/topPage/home-eyecatch.webp'
@@ -115,7 +116,12 @@ function CheckIcon() {
 export default function Home() {
   return (
     <>
-      <Meta />
+      <Meta
+        jsonLd={[
+          websiteJsonLd(siteMeta),
+          localBusinessJsonLd(siteMeta, contact),
+        ]}
+      />
 
       <section className={ui.heroTall}>
         <div className={ui.heroText}>

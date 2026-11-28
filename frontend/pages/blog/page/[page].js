@@ -1,13 +1,13 @@
 import Meta from 'components/templates/meta'
 import PostList from 'components/blog/postList'
 import { getAllPosts } from 'lib/api'
-import { BLOG_LEAD, POSTS_PER_PAGE } from 'lib/blogConfig'
+import { BLOG_DESC, BLOG_LEAD, POSTS_PER_PAGE } from 'lib/blogConfig'
 import { getBlogPageProps } from 'lib/blog'
 
 export default function BlogPage({ posts, page, totalPages }) {
   return (
     <>
-      <Meta pageTitle={`ブログ一覧（${page}ページ目）`} pageDesc={BLOG_LEAD} />
+      <Meta pageTitle={`ブログ一覧（${page}ページ目）`} pageDesc={BLOG_DESC} />
       <PostList
         title="ブログ"
         lead={BLOG_LEAD}
