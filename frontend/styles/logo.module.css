@@ -1,38 +1,15 @@
-/* 共通 */
+/* ロゴ専用の欧文フォント（Agenda-Thin は欧文のみ） */
 .logo {
-  width: 440px;
-  height: 48px;
-  object-fit: contain;
-  font-family: 'Agenda-Thin';
-  font-size: 48px;
-  font-weight: 100;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: normal;
-  text-align: left;
-  color: var(--brown);
+  font-family: 'Agenda-Thin', var(--font-sans);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+  white-space: nowrap;
 }
 
-/* デスクトップ */
-@media (min-width: 768px) {
-  .logo {
-    margin: 8px 17px 14px 0;
-  }
-}
-
-/* モバイル */
 @media (max-width: 767px) {
   .logo {
-    margin: 24px 17px 14px 0;
+    font-size: 1.625rem;
   }
-}
-
-/* 以前は h1 で表示していたため、h1 と同じ見た目をここで指定する */
-/* （ページごとの h1 を 1 つにするため、ロゴは見出しにしない） */
-.logoText {
-  font-family: 'Agenda-Thin', 'Noto Sans CJK JP', sans-serif;
-  font-size: var(--heading1);
-  font-weight: normal;
-  color: var(--brown);
 }

@@ -1,36 +1,23 @@
-import React from 'react'
-import Container from 'components/container'
-import { getAllPosts } from 'lib/api'
-import Posts from 'components/oraganism/posts'
-import { eyecatchLocal } from 'lib/constants'
-import { getPlaiceholder } from 'plaiceholder'
 import Meta from 'components/templates/meta'
+import PostList from 'components/blog/postList'
+import { BLOG_LEAD } from 'lib/blogConfig'
+import { getBlogPageProps } from 'lib/blog'
 
-export default function Blog({ posts }) {
+export default function Blog({ posts, page, totalPages }) {
   return (
     <>
-      <Container>
-        <Meta pageTitle="ブログ一覧" pageDesc="記事の一覧" />
-        <Posts posts={posts} />
-      </Container>
+      <Meta pageTitle="ブログ一覧" pageDesc={BLOG_LEAD} />
+      <PostList
+        title="ブログ"
+        lead={BLOG_LEAD}
+        posts={posts}
+        page={page}
+        totalPages={totalPages}
+      />
     </>
   )
 }
 
-export async function getStaticProps(ctx) {
-  const posts = await getAllPosts()
-
-  for (const post of posts) {
-    if (!post.hasOwnProperty('eyecatch')) {
-      post.eyecatch = eyecatchLocal
-    }
-    const { base64 } = await getPlaiceholder(post.eyecatch.url)
-    post.eyecatch.blurDataURL = base64
-  }
-
-  return {
-    props: {
-      posts: posts,
-    },
-  }
+export async function getStaticProps() {
+  return getBlogPageProps(1)
 }

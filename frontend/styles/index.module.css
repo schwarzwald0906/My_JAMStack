@@ -1,104 +1,374 @@
-/* 共通 */
-.hero {
-  background-position: center;
-  background-size: cover;
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 81px;
-  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+.pcOnly {
+  display: inline;
 }
 
-@media (min-width: 768px) {
-  .hero {
-    top: 95%;
-    height: 84px;
-  }
+.spOnly {
+  display: none;
 }
 
 @media (max-width: 767px) {
-  .hero {
-    top: 290px;
+  .pcOnly {
+    display: none;
+  }
+
+  .spOnly {
+    display: inline;
   }
 }
 
-.rectangle {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 20px 160px 20px 160px;
-  background-color: rgba(255, 253, 253, 0.9);
-  color: #fff;
+/* ===== ヒーロー ===== */
+.heroLead {
+  font-size: var(--fs-lead);
 }
 
-@media (max-width: 767px) {
-  .rectangle {
-    padding: 10px 15px 10px 15px;
-  }
+.heroLead b {
+  color: var(--brand-text);
 }
 
-/* ヒーローの文字サイズは本文の基準とは別に固定する（帯の高さを変えないため） */
-.textBlack {
-  font-size: var(--small-heading2);
-  font-family: 'Noto Sans CJK JP', sans-serif;
-  font-weight: 400;
-}
-
-.name {
-  font-size: var(--small-heading3);
-  text-align: right;
-}
-
-.textPink {
-  /* 縁取りの代わりに文字色で強調する */
-  color: var(--dark-yellow-text);
-}
-
-.gridContainer {
+/* ===== お悩み ===== */
+.worries {
   display: grid;
-  gap: var(--space-jump);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-  .gridContainer {
-    grid-template-columns: 1fr 1fr;
-    margin-top: var(--space-xs);
-    margin-bottom: var(--space-lg);
-  }
-}
-
-.buttons {
+.worries li {
   display: flex;
-  justify-content: space-between;
-  padding: 20px 0px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  line-height: 1.7;
 }
 
-.button {
-  padding: 20px;
-  background-color: var(--brown-text);
-  color: white;
-  border-radius: 5px;
-  text-decoration: none;
+.checkIcon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--brand-text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 767px) {
+  .worries {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .worries li {
+    padding: 12px 14px;
+    font-size: var(--fs-body-s);
+  }
+
+  .checkIcon {
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+  }
+}
+
+/* ===== メッセージの帯 ===== */
+.message {
+  padding: 72px 0;
+  background: var(--brand-text);
+}
+
+.message p {
+  color: #fff;
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 2;
   text-align: center;
-  width: 40%;
 }
 
-@media (max-width: 600px) {
-  .buttons {
-    flex-direction: column;
+.message b {
+  color: var(--accent-light);
+}
+
+@media (max-width: 767px) {
+  .message {
+    padding: 44px 0;
   }
 
-  .button {
-    width: 100%;
-    margin-bottom: 10px;
+  .message p {
+    font-size: 1rem;
+    text-align: left;
   }
 }
 
-/* 見出しではない導入文（以前は h4 で表示していた） */
-.lead {
-  font-size: var(--heading4);
-  color: var(--brown-text);
-  padding: var(--space-xs) 0 0;
+/* ===== こんな方が通われています ===== */
+/* 1 と 2 を同じ 1040px の列に入れ、見出しの左端をそろえる */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.feature,
+.featureSplit {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.featureText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: var(--text-width);
+}
+
+.featureTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-h3);
+}
+
+.featureSplit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+
+.featureSplit .featureText {
+  flex: 999 1 520px;
+}
+
+.stat {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  text-align: center;
+}
+
+.stat strong {
+  font-size: 3rem;
+  line-height: 1.2;
+  color: var(--brand-text);
+}
+
+.stat small {
+  margin-left: 4px;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 767px) {
+  .features {
+    gap: 40px;
+  }
+
+  .featureTitle {
+    gap: 10px;
+  }
+
+  .featureSplit {
+    gap: 20px;
+  }
+
+  .stat {
+    padding: 20px;
+  }
+
+  .stat strong {
+    font-size: 2.5rem;
+  }
+}
+
+/* ===== お客様の声 ===== */
+.voices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.voices img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+  .voices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ===== プロフィール ===== */
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  max-width: calc(960px + var(--gutter) * 2);
+}
+
+.profileImage {
+  flex: 0 0 300px;
+}
+
+.profileImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.profileText {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.quote {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--heading);
+}
+
+.profileName {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.profileName span {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--brand-text);
+}
+
+.profileLink {
+  align-self: flex-start;
+}
+
+@media (max-width: 767px) {
+  .profile {
+    gap: 18px;
+  }
+
+  .profileImage {
+    flex-basis: 120px;
+  }
+
+  .profileText {
+    flex-basis: 100%;
+  }
+
+  .quote {
+    font-size: var(--fs-h4);
+  }
+
+  .profileLink {
+    align-self: stretch;
+  }
+}
+
+/* ===== 施術の流れ ===== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.stepImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.stepImage img {
+  object-fit: cover;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 22px;
+}
+
+.stepBody p {
+  font-size: var(--fs-small);
+  line-height: 1.8;
+}
+
+.stepNo {
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--brand-text);
+}
+
+.stepTitle {
+  font-size: var(--fs-h4);
+}
+
+@media (max-width: 1023px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .step {
+    flex-direction: row;
+  }
+
+  .stepImage {
+    flex: 0 0 112px;
+    aspect-ratio: auto;
+  }
+
+  .stepBody {
+    gap: 4px;
+    padding: 14px;
+  }
+
+  .stepTitle {
+    font-size: var(--fs-body-l);
+  }
 }

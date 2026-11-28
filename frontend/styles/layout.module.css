@@ -1,4 +1,8 @@
 .container {
+  /* next/font の変数（--font-noto）はこの要素に付くので、ここで書体を決め直す */
+  --font-sans: var(--font-noto), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic', Meiryo, sans-serif;
+  font-family: var(--font-sans);
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: 100%;

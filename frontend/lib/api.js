@@ -5,6 +5,9 @@ export const client = createClient({
   apiKey: process.env.API_KEY,
 })
 
+// 一覧のカードに使う項目（抜粋は content から作る）
+const LIST_FIELDS = 'title,slug,eyecatch,publishDate,categories,content'
+
 export async function getPostBySlug(slug) {
   try {
     const post = await client.get({
@@ -22,7 +25,11 @@ export async function getAllSlugs(limit = 100) {
   try {
     const slugs = await client.get({
       endpoint: 'blogs',
-      queries: { fields: 'title,slug', orders: '-publisheDate', limit: limit },
+      queries: {
+        fields: 'title,slug,eyecatch,publishDate',
+        orders: '-publishDate',
+        limit: limit,
+      },
     })
     return slugs.contents
   } catch (err) {
@@ -36,8 +43,8 @@ export async function getAllPosts(limit = 100) {
     const posts = await client.get({
       endpoint: 'blogs',
       queries: {
-        fields: 'title,slug,eyecatch',
-        orders: '-publisheDate',
+        fields: LIST_FIELDS,
+        orders: '-publishDate',
         limit: limit,
       },
     })
@@ -86,7 +93,7 @@ export async function getAllPostsByCategory(catID, limit = 100) {
       endpoint: 'blogs',
       queries: {
         filters: `categories[equals]${catID}`,
-        fields: 'title,slug,eyecatch',
+        fields: LIST_FIELDS,
         orders: '-publishDate',
         limit: limit,
       },
@@ -106,7 +113,7 @@ export async function getAllPostsBySmallCategory(catID, limit = 100) {
       endpoint: 'blogs',
       queries: {
         filters: `smallcategories[equals]${catID}`,
-        fields: 'title,slug,eyecatch',
+        fields: LIST_FIELDS,
         orders: '-publishDate',
         limit: limit,
       },

@@ -1,11 +1,31 @@
 .header {
-  height: 80px;
-  background-color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 220;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
 }
 
-.headerContainer {
+.inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  height: 80%;
+  gap: 24px;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* メニューボタンを上端に付けるため、ナビの高さをヘッダーいっぱいにする */
+/* 右端の余白も無くし、ボタンを画面の右端に付ける */
+@media (max-width: 1023px) {
+  .inner {
+    padding-right: 0;
+  }
+
+  .inner > nav {
+    align-self: stretch;
+    display: flex;
+  }
 }

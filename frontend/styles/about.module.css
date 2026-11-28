@@ -1,70 +1,157 @@
-/* 共通のスタイル */
-.hero {
-  background-position: center;
-  background-size: cover;
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+.story {
+  max-width: calc(1040px + var(--gutter) * 2);
 }
 
-.rectangle {
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 360px minmax(0, 1fr);
+  column-gap: 40px;
+  padding-bottom: 56px;
+}
+
+/* 章をつなぐ縦線 */
+.chapter::before {
+  content: '';
   position: absolute;
+  top: 0;
   bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: rgba(255, 253, 253, 0.9);
+  left: 19px;
+  width: 2px;
+  background: #e2d8cc;
+}
+
+.chapter:last-child {
+  padding-bottom: 0;
+}
+
+.chapter:last-child::before {
+  display: none;
+}
+
+.dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand-text);
   color: #fff;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.title {
-  font-size: var(--heading1);
-  color: var(--brown);
-  text-align: center;
-  font-family: 'Agenda-Thin';
+.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.subtitle {
-  font-size: var(--small-heading2);
-  color: var(--brown);
-  text-align: center;
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
 }
 
-/* 新しいスタイル */
-.underline {
-  text-decoration: underline;
+.chapterTitle {
+  padding-top: 6px;
+  font-size: var(--fs-h3);
 }
 
-.highlight {
-  color: var(--dark-yellow-text);
+.quote {
+  position: relative;
+  padding: 18px 22px 18px 48px;
+  border-radius: 8px;
+  background: var(--bg-soft);
 }
 
-.largerText {
-  font-size: 1.2em;
-  font-weight: bold;
+.quote::before {
+  content: '“';
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  font-family: Georgia, serif;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: #b9a58d;
 }
 
-/* デスクトップ用のスタイル */
-@media (min-width: 768px) {
-  .hero {
-    top: 95%;
-    height: 84px;
+.quote p {
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--brand-dark);
+}
+
+@media (max-width: 1023px) {
+  .chapter {
+    grid-template-columns: 40px 260px minmax(0, 1fr);
+    column-gap: 24px;
   }
-
-  .rectangle {
-    padding: 20px 20px 20px 75px;
-  }
 }
 
-/* モバイル用のスタイル */
 @media (max-width: 767px) {
-  .hero {
-    top: 290px;
-    height: 81px;
+  .chapter {
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-areas:
+      'dot title'
+      '. image'
+      '. body';
+    column-gap: 14px;
+    row-gap: 12px;
+    padding-bottom: 40px;
   }
 
-  .rectangle {
-    padding: 10px 15px;
+  .chapter::before {
+    left: 15px;
+  }
+
+  .dot {
+    grid-area: dot;
+    width: 32px;
+    height: 32px;
+    font-size: 0.875rem;
+  }
+
+  .image {
+    grid-area: image;
+  }
+
+  .body {
+    display: contents;
+  }
+
+  .chapterTitle {
+    grid-area: title;
+    padding-top: 3px;
+  }
+
+  .body > p,
+  .quote {
+    grid-column: 2;
+  }
+
+  .quote {
+    padding: 14px 16px 14px 40px;
+  }
+
+  .quote::before {
+    left: 12px;
+    font-size: 1.875rem;
+  }
+
+  .quote p {
+    font-size: 1rem;
   }
 }

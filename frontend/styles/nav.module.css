@@ -1,47 +1,84 @@
-/* デスクトップ */
-@media (min-width: 768px) {
+/* ナビは項目が多いので、 1024px 未満はメニューボタンにまとめる */
+
+.link {
+  color: var(--text);
+  font-size: var(--fs-small);
+  transition: color 0.2s;
+}
+
+.link[aria-current='page'] {
+  color: var(--brand-text);
+  font-weight: 700;
+}
+
+.reserve {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 4px;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.reserve:hover {
+  background: var(--brand-dark);
+}
+
+.tel {
+  display: none;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--brand-text);
+  }
+}
+
+/* ===== デスクトップ ===== */
+@media (min-width: 1024px) {
   .btn {
     display: none;
   }
 
+  .panel {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
   .list {
     display: flex;
-    gap: 2em;
     align-items: center;
-    height: 80px;
-    font-family: 'Agenda-Thin';
-    color: var(--brown);
+    gap: 24px;
   }
 }
 
-/* モバイル */
-@media (max-width: 767px) {
-
-  /* ボタン */
+/* ===== タブレット・スマホ ===== */
+@media (max-width: 1023px) {
+  /* メニューボタン：以前のデザインと同じ、ヘッダーの上端に付いた茶色の四角に白い細線 */
   .btn {
-    all: unset;
-    outline: revert;
-    -webkit-tap-highlight-color: transparent;
-    cursor: pointer;
-    width: 54px;
-    height: 65px;
-    background-color: #8e775d;
     position: relative;
-    z-index: 200;
-  }
-
-  .close .btn {
-    color: white;
-  }
-
-  .open .btn {
-    color: var(--white);
-  }
-
-  /* ボタン内のバー */
-  .btn {
+    z-index: 210;
     display: grid;
     place-items: center;
+    align-self: flex-start;
+    width: 54px;
+    /* ヘッダーの下線（ 1px）まで覆い、すぐ下の写真に接するようにする */
+    height: calc(var(--header-h) + 1px);
+    padding: 0;
+    border: 0;
+    background: var(--brand);
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:hover {
+    background: var(--brand-text);
   }
 
   .btn::before,
@@ -50,10 +87,10 @@
     grid-area: 1 / 1;
     content: '';
     display: block;
-    width: 32px;
+    width: 30px;
     height: 1px;
     background-color: currentColor;
-    transition: transform 0.4s;
+    transition: transform 0.3s;
   }
 
   .close .btn::before {
@@ -76,43 +113,57 @@
     transform: scale(0);
   }
 
-  /* メニュー（オーバーレイ） */
-  .list {
+  .panel {
     position: fixed;
-    inset: 0 -100% 0 100%;
-    z-index: 100;
-    background: rgba(0, 0, 0, 0.85);
-    color: var(--white);
-    transition: transform 0.4s;
+    inset: var(--header-h) 0 0 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px var(--gutter) 40px;
+    background: #fff;
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
   }
 
-  .open .list {
-    transform: translateX(-100%);
+  .open .panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
   }
 
-  /* メニュー（オーバーレイ内の配置） */
-  .list {
-    display: grid;
-    gap: 40px;
-    place-content: center;
-    text-align: left;
-    font-family: 'Agenda-Thin';
-  }
-}
-
-/* ホバー */
-@media (hover: hover) {
-  .list a:hover {
-    color: var(--accent);
-  }
-}
-
-@media (hover: none) {
-  .list a {
-    -webkit-tap-highlight-color: transparent;
+  .list li {
+    border-bottom: 1px solid var(--line);
   }
 
-  .list a:active {
-    color: var(--accent);
+  .list .link {
+    display: block;
+    padding: 16px 4px;
+    font-size: var(--fs-body);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .reserve,
+  .tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    border-radius: 4px;
+    font-size: var(--fs-body);
+    font-weight: 700;
+  }
+
+  .tel {
+    border: 1px solid var(--brand);
+    color: var(--brand-text);
   }
 }

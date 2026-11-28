@@ -1,42 +1,51 @@
+import Link from 'next/link'
 import styles from 'styles/footer.module.css'
-import utilStyles from 'styles/utils.module.css'
-import Image from 'next/image'
-import icon from 'public/images/icon.png'
-import Container from 'components/container'
-import Contact from 'components/atom/contact'
+import Social from 'components/atom/social'
+import { contact } from 'lib/constants'
 
 export default function Footer() {
   return (
-    <footer className={styles.wrapper}>
-      <div className={utilStyles.center}>
-        <figure className={styles.image}>
-          <Image
-            src={icon}
-            alt="FLUXUS LOCUS ロゴ"
-            layout="fixed"
-            width={150}
-            height={150}
-          />
-        </figure>
-        <Container>
-          <Contact />
-          <br />
-          <p className={styles.description}>
-            {[
-              'TEL：',
-              <a key="tel" className={styles.link} href="tel:07083516230">
-                070-8351-6230
-              </a>,
-              <br key="br1" />,
-              '住所：神奈川県横浜市中区太田町６丁目８６ Opa Rivage705',
-              <br />,
-              '営業時間：9時30分～20時00分 水曜日 定休日',
-            ]}
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.brand}>
+          <Link href="/" className={styles.logo}>
+            FLUXUS LOCUS
+          </Link>
+          <p className={styles.tagline}>
+            横浜・桜木町の整体院 フラクサス ローカス
           </p>
-          <br />
-          <p className={styles.copyright}>© 2023 FLUXUS LOCUS</p>
-        </Container>
+          <Social />
+        </div>
+        <dl className={styles.info}>
+          <dt>電話</dt>
+          <dd>
+            <a href={contact.telHref}>{contact.tel}</a>
+          </dd>
+          <dt>営業時間</dt>
+          <dd>
+            {contact.hours}（{contact.holiday}定休）
+          </dd>
+          <dt>住所</dt>
+          <dd>{contact.address}</dd>
+        </dl>
+        <ul className={styles.links}>
+          <li>
+            <Link href="/about">FLUXUS LOCUSについて</Link>
+          </li>
+          <li>
+            <Link href="/plan">プラン・料金</Link>
+          </li>
+          <li>
+            <Link href="/access">アクセス</Link>
+          </li>
+          <li>
+            <Link href="/blog">ブログ</Link>
+          </li>
+        </ul>
       </div>
+      <p className={styles.copyright}>
+        © {new Date().getFullYear()} FLUXUS LOCUS
+      </p>
     </footer>
   )
 }

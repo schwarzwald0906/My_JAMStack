@@ -1,57 +1,336 @@
-.buttons {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 0px;
+.plans {
+  padding: 48px 0 var(--section-y);
 }
 
-.button {
-    padding: 20px;
-    background-color: var(--brown-text);
-    color: white;
-    border-radius: 5px;
-    text-decoration: none;
-    text-align: center;
-    width: 40%;
-}
-
-@media (max-width: 600px) {
-    .buttons {
-        flex-direction: column;
-    }
-
-    .button {
-        width: 100%;
-        margin-bottom: 10px;
-    }
-}
-
-/* WEB予約ボタン（料金・道順を見た人がそのまま予約できるように置く） */
-.reserve {
+.plansInner {
   display: flex;
-  justify-content: center;
-  padding: var(--space-sm) 0;
+  flex-direction: column;
+  gap: 40px;
 }
 
-.reserveButton {
+.policy {
+  max-width: var(--text-width);
+  color: var(--muted);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 20px 28px;
+  border: 1px solid #ecd9a6;
+  border-radius: 10px;
+  background: #fff8e6;
+}
+
+.notice p {
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--heading);
+}
+
+.notice b {
+  color: var(--brand-text);
+}
+
+.noticeBadge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.cardImage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.cardImage img {
+  object-fit: cover;
+}
+
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.target {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
+.planName {
+  font-size: var(--fs-xl);
+}
+
+/* ===== カードの料金表（初回／通常 × 60分／90分） ===== */
+.priceTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.priceTable th,
+.priceTable td {
+  padding: 10px 12px;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.priceTable thead th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg-soft);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.priceTable thead td {
+  background: var(--bg-soft);
+}
+
+.priceTable tbody th {
+  width: 4.5em;
+  text-align: left;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.priceTable tbody tr + tr > * {
+  border-top: 1px solid var(--line);
+}
+
+/* 初回の行：薄い黄色で目立たせる */
+.firstRow > * {
+  background: #fff8e6;
+}
+
+.firstBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: var(--fs-tiny);
+}
+
+.price {
   display: block;
-  width: min(100%, 480px);
-  padding: 20px;
-  background-color: var(--brown-text);
-  color: white;
-  border-radius: 5px;
-  text-align: center;
-  font-size: var(--heading4);
+  font-size: var(--fs-small);
+  white-space: nowrap;
 }
 
-@media (hover: hover) {
-  .reserveButton:hover {
-    opacity: 0.85;
+.price b {
+  margin-right: 2px;
+  font-size: var(--fs-xl);
+  color: var(--heading);
+}
+
+.firstRow .price b {
+  color: var(--brand-dark);
+}
+
+/* 通常の行は少し控えめに */
+.priceTable tbody tr:not(.firstRow) .price b {
+  font-size: var(--fs-h4);
+  color: var(--text);
+}
+
+.saving {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+}
+
+.desc {
+  flex: 1;
+  font-size: var(--fs-body-s);
+  line-height: 1.8;
+}
+
+.subTitle {
+  font-size: var(--fs-h3);
+}
+
+.symptoms {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.symptoms ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.symptoms li {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--brand-dark);
+  font-size: var(--fs-small);
+}
+
+/* ===== 料金一覧 ===== */
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  line-height: 1.5;
+}
+
+.table th,
+.table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--brand);
+  font-size: var(--fs-small);
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table td span {
+  color: var(--subtle);
+}
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--brand);
+  font-size: var(--fs-xl);
+  transition: box-shadow 0.2s;
+}
+
+.offer:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.offer > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.offerLead {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
+.offerName {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--heading);
+}
+
+@media (max-width: 1023px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* 見出しではない導入文（以前は h3 で表示していた） */
-.lead {
-  padding: 10px 0;
-  font-size: var(--heading3);
-  color: var(--brown-text);
+@media (max-width: 767px) {
+  .plans {
+    padding-top: 20px;
+  }
+
+  .plansInner {
+    gap: 24px;
+  }
+
+  .notice {
+    padding: 14px 16px;
+  }
+
+  .notice p {
+    font-size: var(--fs-body-s);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cardImage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cardBody {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .planName {
+    font-size: 1.25rem;
+  }
+
+  .offers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .offer {
+    padding: 18px 20px;
+  }
 }
