@@ -16,7 +16,7 @@ export default function PostList({
   totalPages = 1,
 }) {
   return (
-    <div className={`${ui.container} ${styles.layout}`}>
+    <div className={styles.layout}>
       <div className={styles.main}>
         <div className={styles.listHead}>
           <h1 className={ui.pageTitle}>{title}</h1>
