@@ -1,5 +1,9 @@
 import styles from 'styles/overviewTable.module.css'
 
+const MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('神奈川県横浜市中区太田町6丁目86 Opa Rivage')
+
 export default function OverviewTable() {
   return (
     <div className={styles.container}>
@@ -19,7 +23,11 @@ export default function OverviewTable() {
           </tr>
           <tr>
             <th>電話番号</th>
-            <td>070-8351-6230</td>
+            <td>
+              <a className={styles.link} href="tel:07083516230">
+                070-8351-6230
+              </a>
+            </td>
           </tr>
           <tr>
             <th>最寄り駅</th>
@@ -27,7 +35,18 @@ export default function OverviewTable() {
           </tr>
           <tr>
             <th>住所</th>
-            <td>神奈川県横浜市中区太田町6丁目86 Opa Rivage 705 </td>
+            <td>
+              神奈川県横浜市中区太田町6丁目86 Opa Rivage 705
+              <br />
+              <a
+                className={styles.link}
+                href={MAP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Googleマップで開く
+              </a>
+            </td>
           </tr>
         </tbody>
       </table>

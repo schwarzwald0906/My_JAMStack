@@ -23,3 +23,15 @@
     padding-left: 70px;
   }
 }
+
+/* 電話番号のリンク（タップで発信できることが分かるよう下線を付ける） */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 未定義の 'Agenda' 指定で明朝体になっていたため、サイトの欧文フォントにそろえる */
+.copyright {
+  font-family: 'Agenda-Thin', 'Noto Sans CJK JP', sans-serif;
+}

@@ -62,3 +62,27 @@
     gap: var(--space-jump);
   }
 }
+
+/* WEB予約ボタン（料金・道順を見た人がそのまま予約できるように置く） */
+.reserve {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-sm) 0;
+}
+
+.reserveButton {
+  display: block;
+  width: min(100%, 480px);
+  padding: 20px;
+  background-color: var(--brown-text);
+  color: white;
+  border-radius: 5px;
+  text-align: center;
+  font-size: var(--heading4);
+}
+
+@media (hover: hover) {
+  .reserveButton:hover {
+    opacity: 0.85;
+  }
+}

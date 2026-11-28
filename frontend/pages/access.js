@@ -77,6 +77,14 @@ export default function Access() {
               />
             </div>
           </PostBody>
+          <div className={styles.reserve}>
+            <a
+              className={styles.reserveButton}
+              href="https://fluxus-locus.net/pcreserve.php"
+            >
+              WEB予約はこちら
+            </a>
+          </div>
         </Container>
       </div>
     </>

@@ -94,6 +94,14 @@ export default function Plan() {
               <a className={styles.button}>紹介特典</a>
             </Link>
           </div>
+          <div className={styles.reserve}>
+            <a
+              className={styles.reserveButton}
+              href="https://fluxus-locus.net/pcreserve.php"
+            >
+              WEB予約はこちら
+            </a>
+          </div>
         </Container>
       </div>
       <div style={{ backgroundColor: 'var(--light-pink)' }}>
