@@ -55,6 +55,15 @@
   --light-black: #222222;
   /* --black: #000000; */
 
+  /* 文字用の色（白・薄い背景でコントラスト比 4.5:1 以上） */
+  /* --brown は線・背景・アイコン用に残し、文字には --brown-text を使う */
+  --brown-text: #735f4a;
+  /* 白 6.06 / #f3f3f3 5.46 / 薄ピンク 4.71 / 薄イエロー 4.67 */
+  --dark-yellow-text: #7d6420;
+  /* 白 5.65 */
+  --heading-red: #b03a2e;
+  /* 薄ピンク 4.68 */
+
   /* タイポグラフィ（フォントサイズ） */
   --body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
   /* 16-18px */
@@ -64,10 +73,10 @@
   /* 32-64px */
   --heading2: calc(var(--body) * 1.5);
   /* 24-27px */
-  --heading3: calc(var(--body) * 1.2);
-  /* 19.2-21.6px */
-  --heading4: calc(var(--body));
-  /* 16-18px */
+  --heading3: calc(var(--body) * 1.25);
+  /* 20-22.5px */
+  --heading4: calc(var(--body) * 1.1);
+  /* 17.6-19.8px */
   --small-heading2: clamp(0.875rem, 4vw - 1rem, 1.6875rem);
   /* 14-27px */
   --small-heading3: calc(var(--small-heading2) * 0.86);
@@ -96,28 +105,28 @@
 body {
   color: var(--black);
   font-family: 'Noto Sans CJK JP', sans-serif;
-  font-weight: 100;
   font-size: var(--body);
   font-weight: normal;
 }
 
+/* Agenda-Thin は欧文のみのため、日本語は Noto Sans で表示する */
 h1,
 h2 {
-  color: var(--brown);
-  font-family: 'Agenda-Thin';
+  color: var(--brown-text);
+  font-family: 'Agenda-Thin', 'Noto Sans CJK JP', sans-serif;
   font-weight: normal;
 }
 
 h3 {
-  color: var(--brown);
+  color: var(--brown-text);
   font-family: 'Noto Sans CJK JP', sans-serif;
-  font-weight: 100;
+  font-weight: 400;
 }
 
 h4 {
-  color: var(--brown);
+  color: var(--brown-text);
   font-family: 'Noto Sans CJK JP', sans-serif;
-  font-weight: 350;
+  font-weight: 400;
 }
 
 p {
@@ -139,11 +148,12 @@ h3 {
 }
 
 h4 {
-  font-size: var(--small-heading2);
+  font-size: var(--heading4);
 }
 
+/* 本文は 16-18px。見出し（h2 > h3 > h4）より小さくなるようにする */
 p {
-  font-size: var(--small-heading3);
+  font-size: var(--body);
 }
 
 /* next/image */
@@ -192,7 +202,7 @@ th {
 
 td {
   vertical-align: top;
-  font-weight: 100;
+  font-weight: 400;
 }
 
 

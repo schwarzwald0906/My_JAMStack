@@ -40,11 +40,14 @@
   }
 }
 
+/* ヒーローの文字サイズは本文の基準とは別に固定する（帯の高さを変えないため） */
 .textBlack {
+  font-size: var(--small-heading2);
   -webkit-text-stroke: 1px #686868;
 }
 
 .name {
+  font-size: var(--small-heading3);
   -webkit-text-stroke: 1px #686868;
   text-align: right;
 }
