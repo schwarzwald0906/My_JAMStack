@@ -17,8 +17,15 @@
   padding: 0 var(--gutter);
 }
 
+/* メニューボタンを上端に付けるため、ナビの高さをヘッダーいっぱいにする */
+/* 右端の余白も無くし、ボタンを画面の右端に付ける */
 @media (max-width: 1023px) {
   .inner {
-    padding-right: 12px;
+    padding-right: 0;
+  }
+
+  .inner > nav {
+    align-self: stretch;
+    display: flex;
   }
 }

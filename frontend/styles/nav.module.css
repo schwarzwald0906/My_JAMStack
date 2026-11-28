@@ -1,4 +1,4 @@
-/* ナビは項目が多いので、1024px 未満はメニューボタンにまとめる */
+/* ナビは項目が多いので、 1024px 未満はメニューボタンにまとめる */
 
 .link {
   color: var(--text);
@@ -59,18 +59,26 @@
 
 /* ===== タブレット・スマホ ===== */
 @media (max-width: 1023px) {
+  /* メニューボタン：以前のデザインと同じ、ヘッダーの上端に付いた茶色の四角に白い細線 */
   .btn {
     position: relative;
     z-index: 210;
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    align-self: flex-start;
+    width: 54px;
+    /* ヘッダーの下線（ 1px）まで覆い、すぐ下の写真に接するようにする */
+    height: calc(var(--header-h) + 1px);
     padding: 0;
     border: 0;
-    background: transparent;
-    color: var(--brand-dark);
+    background: var(--brand);
+    color: #fff;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:hover {
+    background: var(--brand-text);
   }
 
   .btn::before,
@@ -79,19 +87,18 @@
     grid-area: 1 / 1;
     content: '';
     display: block;
-    width: 24px;
-    height: 2px;
-    border-radius: 1px;
+    width: 30px;
+    height: 1px;
     background-color: currentColor;
     transition: transform 0.3s;
   }
 
   .close .btn::before {
-    transform: translateY(-7px);
+    transform: translateY(-8px);
   }
 
   .close .btn::after {
-    transform: translateY(7px);
+    transform: translateY(8px);
   }
 
   .open .btn::before {
