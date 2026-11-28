@@ -1,59 +1,59 @@
 import Head from 'next/head'
 import { siteMeta } from 'lib/constants'
 import { useRouter } from 'next/router'
+import { absoluteUrl, buildTitle, buildUrl } from 'lib/seo'
 
-const {
-  siteTitle,
-  siteName,
-  siteDesc,
-  siteUrl,
-  siteLocale,
-  siteType,
-  siteIcon,
-  siteImage,
-} = siteMeta
+const { siteName, siteDesc, siteUrl, siteLocale, siteType, siteIcon } = siteMeta
 
-// siteUrl は末尾に / が付いているので、パスと二重にならないようにつなぐ
-const toAbsolute = (path) => new URL(path, siteUrl).toString()
-
+// ページごとの <head>。引数はすべて省略できる
+// - titleSuffix: 「ページ名｜」の後ろを変えたいとき（ブログ記事は短くする）
+// - ogImage: { url, width, height }。省略時はサイト共通の画像
+// - ogType: 'website'（既定）/ 'article'
+// - jsonLd: 構造化データのオブジェクトの配列
 export default function Meta({
   pageTitle,
   pageDesc,
-  pageImg,
-  pageType = siteType,
-  children,
+  titleSuffix,
+  ogImage = siteMeta.ogImage,
+  ogType = siteType,
+  jsonLd = [],
 }) {
-  const title = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle
+  const title = buildTitle(pageTitle, siteMeta, titleSuffix)
   const desc = pageDesc ?? siteDesc
   const router = useRouter()
-  const url = toAbsolute(router.asPath.split(/[?#]/)[0])
-  const image = pageImg ? toAbsolute(pageImg) : toAbsolute(siteImage.url)
+  const url = buildUrl(siteUrl, router.asPath)
 
   return (
     <Head>
       <title>{title}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={url} />
-      <link rel="icon" href={siteIcon} />
-      <link rel="apple-touch-icon" href={siteIcon} />
-
-      {/* SNS・LINE で共有したときの表示 */}
-      <meta property="og:site_name" content={siteName} />
-      <meta property="og:type" content={pageType} />
-      <meta property="og:locale" content={siteLocale} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={desc} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={image} />
-      {!pageImg && (
-        <>
-          <meta property="og:image:width" content={siteImage.width} />
-          <meta property="og:image:height" content={siteImage.height} />
-        </>
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content={siteName} />
+      <meta property="og:locale" content={siteLocale} />
+      <meta property="og:image" content={absoluteUrl(siteUrl, ogImage.url)} />
+      {ogImage.width && (
+        <meta property="og:image:width" content={String(ogImage.width)} />
+      )}
+      {ogImage.height && (
+        <meta property="og:image:height" content={String(ogImage.height)} />
       )}
       <meta name="twitter:card" content="summary_large_image" />
-
-      {children}
+      <link rel="icon" href={siteIcon} />
+      <link rel="apple-touch-icon" href={siteIcon} />
+      {jsonLd.map((data, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          // JSON の中の </script> で HTML が切れないように < をエスケープする
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+          }}
+        />
+      ))}
     </Head>
   )
 }

@@ -1,4 +1,5 @@
 import Meta from 'components/templates/meta'
+import { categoryDesc } from 'lib/blogConfig'
 import PostList from 'components/blog/postList'
 import { getAllCategories, getAllPostsByCategory } from 'lib/api'
 import { getRecentPosts, toPostSummaries } from 'lib/blog'
@@ -6,10 +7,7 @@ import { getRecentPosts, toPostSummaries } from 'lib/blog'
 export default function Category({ name, slug, posts, recentPosts }) {
   return (
     <>
-      <Meta
-        pageTitle={`${name}の記事`}
-        pageDesc={`${name}に関する記事の一覧`}
-      />
+      <Meta pageTitle={`${name}の記事`} pageDesc={categoryDesc(name)} />
       <PostList
         title={name}
         posts={posts}

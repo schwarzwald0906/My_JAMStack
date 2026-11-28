@@ -9,12 +9,14 @@ import Meta from 'components/templates/meta'
 import Sidebar from 'components/blog/sidebar'
 import Toc from 'components/blog/toc'
 import { getPostBySlug, getAllSlugs, getRelatedPosts } from 'lib/api'
-import { eyecatchLocal, contact } from 'lib/constants'
+import { eyecatchLocal, contact, siteMeta } from 'lib/constants'
+import { blogPostingJsonLd, breadcrumbJsonLd } from 'lib/seo'
 import { getPlaiceholder } from 'plaiceholder'
 import { prevNextPost } from 'lib/prevNextPost'
 import { hasManualToc, makeExcerpt, makeToc, splitIntro } from 'lib/blog'
 
 export default function Post({
+  slug,
   title,
   description,
   publish,
@@ -27,15 +29,37 @@ export default function Post({
   nextPost,
   recentPosts,
   relatedPosts,
-  ogImage,
 }) {
   return (
     <>
       <Meta
         pageTitle={title}
         pageDesc={description}
-        pageImg={ogImage}
-        pageType="article"
+        titleSuffix={siteMeta.siteName}
+        ogType="article"
+        ogImage={eyecatch}
+        jsonLd={[
+          blogPostingJsonLd(siteMeta, {
+            path: `/blog/${slug}`,
+            title,
+            description,
+            image: eyecatch.url,
+            datePublished: publish,
+          }),
+          breadcrumbJsonLd(siteMeta.siteUrl, [
+            { name: 'ホーム', path: '/' },
+            { name: 'ブログ', path: '/blog' },
+            ...(category
+              ? [
+                  {
+                    name: category.name,
+                    path: `/blog/category/${category.slug}`,
+                  },
+                ]
+              : []),
+            { name: title, path: `/blog/${slug}` },
+          ]),
+        ]}
       />
       <div className={ui.container}>
         <nav className={styles.breadcrumb} aria-label="パンくずリスト">
@@ -210,13 +234,9 @@ export async function getStaticProps(context) {
       }))
     : []
 
-  // 共有したときの画像：アイキャッチを microCMS の画像 API で 1200×630 の JPEG に
-  const ogImage = eyecatch.url.startsWith('https://images.microcms-assets.io/')
-    ? `${eyecatch.url}?w=1200&h=630&fit=crop&fm=jpg`
-    : null
-
   return {
     props: {
+      slug,
       title: post.title,
       description: makeExcerpt(content),
       publish: post.publishDate ?? null,
@@ -229,7 +249,6 @@ export async function getStaticProps(context) {
       nextPost: { title: nextPost.title, slug: nextPost.slug },
       recentPosts,
       relatedPosts,
-      ogImage,
     },
   }
 }
