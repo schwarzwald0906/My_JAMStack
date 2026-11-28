@@ -8,7 +8,7 @@ import ConvertDate from 'components/atom/convertDate'
 import Meta from 'components/templates/meta'
 import Sidebar from 'components/blog/sidebar'
 import Toc from 'components/blog/toc'
-import { getPostBySlug, getAllSlugs } from 'lib/api'
+import { getPostBySlug, getAllSlugs, getRelatedPosts } from 'lib/api'
 import { eyecatchLocal, contact } from 'lib/constants'
 import { getPlaiceholder } from 'plaiceholder'
 import { prevNextPost } from 'lib/prevNextPost'
@@ -26,10 +26,17 @@ export default function Post({
   prevPost,
   nextPost,
   recentPosts,
+  relatedPosts,
+  ogImage,
 }) {
   return (
     <>
-      <Meta pageTitle={title} pageDesc={description} />
+      <Meta
+        pageTitle={title}
+        pageDesc={description}
+        pageImg={ogImage}
+        pageType="article"
+      />
       <div className={ui.container}>
         <nav className={styles.breadcrumb} aria-label="パンくずリスト">
           <ol>
@@ -104,6 +111,36 @@ export default function Post({
             </div>
           </section>
 
+          {relatedPosts.length > 0 && (
+            <section className={styles.related} aria-labelledby="related-title">
+              <h2 className={styles.relatedTitle} id="related-title">
+                関連記事
+              </h2>
+              <ul className={styles.relatedList}>
+                {relatedPosts.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/blog/${p.slug}`}
+                      className={styles.relatedItem}
+                    >
+                      <span className={styles.relatedImage}>
+                        {p.eyecatch && (
+                          <Image
+                            src={p.eyecatch.url}
+                            alt=""
+                            fill
+                            sizes="(min-width: 768px) 240px, 100vw"
+                          />
+                        )}
+                      </span>
+                      <span className={styles.relatedName}>{p.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <nav className={styles.prevNext} aria-label="前後の記事">
             {prevPost.slug && (
               <Link className={styles.prev} href={`/blog/${prevPost.slug}`}>
@@ -164,6 +201,20 @@ export async function getStaticProps(context) {
     ? post.categories[0]
     : post.categories
 
+  // 同じカテゴリーの記事を 3 件（記事の最後の「関連記事」）
+  const relatedPosts = category
+    ? (await getRelatedPosts(category.id, slug)).map((p) => ({
+        slug: p.slug,
+        title: p.title,
+        eyecatch: p.eyecatch ? { url: p.eyecatch.url } : null,
+      }))
+    : []
+
+  // 共有したときの画像：アイキャッチを microCMS の画像 API で 1200×630 の JPEG に
+  const ogImage = eyecatch.url.startsWith('https://images.microcms-assets.io/')
+    ? `${eyecatch.url}?w=1200&h=630&fit=crop&fm=jpg`
+    : null
+
   return {
     props: {
       title: post.title,
@@ -177,6 +228,8 @@ export async function getStaticProps(context) {
       prevPost: { title: prevPost.title, slug: prevPost.slug },
       nextPost: { title: nextPost.title, slug: nextPost.slug },
       recentPosts,
+      relatedPosts,
+      ogImage,
     },
   }
 }

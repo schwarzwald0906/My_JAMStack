@@ -7,7 +7,10 @@ export const siteMeta = {
   siteLang: 'ja',
   siteLocale: 'ja_JP',
   siteType: 'website',
+  siteName: 'FLUXUS LOCUS',
   siteIcon: '/favicon.png',
+  // 共有したときの画像（scripts/optimize-images.mjs で TOP の写真から作る）
+  siteImage: { url: '/images/ogp.jpg', width: '1200', height: '630' },
 }
 
 export const eyecatchLocal = {

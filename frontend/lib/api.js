@@ -124,3 +124,23 @@ export async function getAllPostsBySmallCategory(catID, limit = 100) {
     console.log(err)
   }
 }
+
+/** 同じカテゴリーの別の記事（記事の最後の「関連記事」用。本文は取らない） */
+export async function getRelatedPosts(catID, excludeSlug, limit = 3) {
+  try {
+    const posts = await client.get({
+      endpoint: 'blogs',
+      queries: {
+        filters: `categories[equals]${catID}[and]slug[not_equals]${excludeSlug}`,
+        fields: 'title,slug,eyecatch,publishDate',
+        orders: '-publishDate',
+        limit: limit,
+      },
+    })
+    return posts.contents
+  } catch (err) {
+    console.log('~~ getRelatedPosts ~~')
+    console.log(err)
+    return []
+  }
+}

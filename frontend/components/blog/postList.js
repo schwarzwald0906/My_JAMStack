@@ -14,6 +14,7 @@ export default function PostList({
   showFilter = true,
   page = 1,
   totalPages = 1,
+  recentPosts = [],
 }) {
   return (
     <div className={styles.layout}>
@@ -34,7 +35,7 @@ export default function PostList({
         )}
         <Pager current={page} total={totalPages} />
       </div>
-      <Sidebar />
+      <Sidebar recentPosts={recentPosts} />
     </div>
   )
 }

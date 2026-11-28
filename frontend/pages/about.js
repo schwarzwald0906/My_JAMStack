@@ -55,7 +55,7 @@ export default function About() {
   return (
     <>
       <Meta
-        pageTitle="FLUXUS LOCUSについて"
+        pageTitle="療法士紹介"
         pageDesc="理学療法士 行之内真人のビジョンと創業ストーリー"
       />
 

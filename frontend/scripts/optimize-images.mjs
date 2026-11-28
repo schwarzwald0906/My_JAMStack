@@ -47,3 +47,12 @@ for (const file of files) {
     )}KB`
   )
 }
+
+// SNS・LINE で共有したときの画像（1200×630 の JPEG。WebP は表示できないサービスがある）
+const OGP_SOURCE = path.join(SRC, 'topPage/home-eyecatch.jpg')
+const OGP_OUT = path.join(OUT, 'ogp.jpg')
+await sharp(OGP_SOURCE)
+  .resize({ width: 1200, height: 630, fit: 'cover', position: 'attention' })
+  .jpeg({ quality: 80, mozjpeg: true })
+  .toFile(OGP_OUT)
+console.log(`ogp.jpg ${Math.round((await fs.stat(OGP_OUT)).size / 1024)}KB`)

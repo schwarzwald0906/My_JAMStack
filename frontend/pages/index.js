@@ -7,6 +7,7 @@ import SectionHeading from 'components/ui/sectionHeading'
 import CtaBand from 'components/ui/ctaBand'
 import TopPageFigure from 'components/oraganism/topPageFigure'
 import { contact } from 'lib/constants'
+import { localBusiness } from 'lib/structuredData'
 import { STANDARD_PRICES, yen } from 'lib/prices'
 
 import homeEyeCatch from 'public/images/topPage/home-eyecatch.webp'
@@ -115,7 +116,13 @@ function CheckIcon() {
 export default function Home() {
   return (
     <>
-      <Meta />
+      <Meta>
+        <script
+          type="application/ld+json"
+          // 構造化データは JSON をそのまま埋め込む必要がある（値はコード内の固定値だけ）
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
+        />
+      </Meta>
 
       <section className={ui.heroTall}>
         <div className={ui.heroText}>
@@ -139,9 +146,11 @@ export default function Home() {
             </p>
             <p className={ui.name}>理学療法士　行之内 真人</p>
             <div className={ui.buttons}>
-              <a className={ui.primary} href={contact.reserveUrl}>
-                WEB予約する
-              </a>
+              {/* WEB予約 はヘッダー（PC）と画面下のボタン（スマホ）に常にあるので、
+                  ここでは療法士の紹介へ案内する */}
+              <Link className={ui.primary} href="/about">
+                療法士紹介を読む
+              </Link>
               <a className={`${ui.secondary} ${styles.pcOnly}`} href="#flow">
                 施術の流れを見る
               </a>

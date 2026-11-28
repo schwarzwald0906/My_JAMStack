@@ -513,3 +513,65 @@
     grid-column: 1;
   }
 }
+
+/* 関連記事 */
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.relatedTitle {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--brand);
+  font-size: var(--fs-h4);
+}
+
+.relatedList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.relatedItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.relatedItem:hover .relatedName {
+  color: var(--brand-text);
+  text-decoration: underline;
+}
+
+.relatedImage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+
+.relatedImage img {
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .relatedList {
+    grid-template-columns: 1fr;
+  }
+
+  .relatedItem {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .relatedImage {
+    flex: 0 0 120px;
+  }
+}
