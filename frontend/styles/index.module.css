@@ -62,9 +62,12 @@
   margin: 0 auto;
 }
 
-/* 項目が奇数のとき、最後の 1 つは 2 列分に広げて空きをなくす */
+/* 項目が奇数のとき、最後の 1 つは他の項目と同じ幅のまま中央に置く
+   （ 2 列分の行に入れ、幅を 1 列分＝ (全体 − 列の間 24px) ÷ 2 にする） */
 .worries li:last-child:nth-child(odd) {
   grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 24px) / 2);
 }
 
 .worries li {
@@ -93,6 +96,11 @@
   .worries {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  /* スマホは 1 列なので、最後の項目も他と同じ全幅に戻す */
+  .worries li:last-child:nth-child(odd) {
+    width: auto;
   }
 
   .worries li {
