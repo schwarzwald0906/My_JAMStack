@@ -24,7 +24,9 @@ export const contact = {
   hours: '9:30〜20:00',
   holiday: '水曜日',
   address: '神奈川県横浜市中区太田町6丁目86 Opa Rivage 705',
-  mapUrl:
-    'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent('神奈川県横浜市中区太田町6丁目86 Opa Rivage'),
+  // Google マップの「FluxusLocus」（お客さんから共有されたリンク）
+  mapUrl: 'https://maps.app.goo.gl/CYaNPaRLWu2HzfQW9',
+  // アクセスページに埋め込む地図（API キー不要の埋め込み URL）
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=FluxusLocus&ll=35.4493064,139.634164&z=17&hl=ja&output=embed',
 }

@@ -6,7 +6,6 @@ import PageIntro from 'components/ui/pageIntro'
 import SectionHeading from 'components/ui/sectionHeading'
 import { contact } from 'lib/constants'
 
-import navi1 from 'public/images/access/navi1.webp'
 import navi2 from 'public/images/access/navi2.webp'
 import navi3 from 'public/images/access/navi3.webp'
 import navi4 from 'public/images/access/navi4.webp'
@@ -92,15 +91,15 @@ export default function Access() {
             </div>
           </div>
           <figure className={styles.map}>
-            <Image
-              src={navi1}
-              alt="周辺の地図。赤丸が当院の位置"
-              sizes="(min-width: 768px) 560px, 100vw"
-              placeholder="blur"
-              priority
+            <iframe
+              src={contact.mapEmbedUrl}
+              title="FLUXUS LOCUS の地図（Google マップ）"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             />
             <figcaption>
-              <span>地図の赤丸が当院です</span>
+              <span>横浜市中区太田町6丁目86 Opa Rivage 705</span>
               <a
                 href={contact.mapUrl}
                 target="_blank"
