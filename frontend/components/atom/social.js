@@ -13,21 +13,24 @@ export default function Social({ iconSize = 'initial' }) {
     <div className={utilStyles.center}>
       <ul className={styles.list}>
         <li>
-          <a href="https://www.instagram.com/gyo_fluxus/?hl=ja">
+          <a
+            href="https://www.instagram.com/gyo_fluxus/?hl=ja"
+            aria-label="Instagram"
+          >
             <FontAwesomeIcon icon={faInstagram} className={styles.item} />
-            {/* <span className="sr-only">Instagram</span> */}
           </a>
         </li>
         <li>
-          <a href="https://www.youtube.com/channel/UCgu-GRLA8aAkEirFmV-w8yA">
+          <a
+            href="https://www.youtube.com/channel/UCgu-GRLA8aAkEirFmV-w8yA"
+            aria-label="YouTube"
+          >
             <FontAwesomeIcon icon={faYoutube} className={styles.item} />
-            {/* <span className="sr-only">Youtube</span> */}
           </a>
         </li>
         <li>
-          <a href="https://line.me/ti/p/SSyesj0DOk">
+          <a href="https://line.me/ti/p/SSyesj0DOk" aria-label="LINE">
             <FontAwesomeIcon icon={faLine} className={styles.item} />
-            {/* <span className="sr-only">Line</span> */}
           </a>
         </li>
       </ul>

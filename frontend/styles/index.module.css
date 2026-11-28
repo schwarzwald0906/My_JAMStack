@@ -43,6 +43,8 @@
 /* ヒーローの文字サイズは本文の基準とは別に固定する（帯の高さを変えないため） */
 .textBlack {
   font-size: var(--small-heading2);
+  font-family: 'Noto Sans CJK JP', sans-serif;
+  font-weight: 400;
   -webkit-text-stroke: 1px #686868;
 }
 
@@ -94,4 +96,11 @@
     width: 100%;
     margin-bottom: 10px;
   }
+}
+
+/* 見出しではない導入文（以前は h4 で表示していた） */
+.lead {
+  font-size: var(--heading4);
+  color: var(--brown-text);
+  padding: var(--space-xs) 0 0;
 }

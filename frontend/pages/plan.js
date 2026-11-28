@@ -22,14 +22,14 @@ export default function Plan() {
           <h1 className={utilStyles.center} style={{ color: 'var(--black)' }}>
             施術について
           </h1>
-          <h3 style={{ padding: '10px 0px' }}>
+          <p className={styles.lead}>
             {[
               'あなたの希望や悩みに合わせた効果的なケアと運動指導で、',
               <br />,
               '健康な生活をサポートします',
             ]}
-          </h3>
-          <h4 style={{ color: 'var(--black)' }}>
+          </p>
+          <p>
             {[
               '当院の施術は、筋肉や関節・神経・筋膜だけでなく',
               <br />,
@@ -43,7 +43,7 @@ export default function Plan() {
               <br />,
               '根本治療のアプローチを体験して下さい',
             ]}
-          </h4>
+          </p>
         </Container>
       </div>
       <div style={{ backgroundColor: 'var(--light-yellow)' }}>
@@ -56,7 +56,7 @@ export default function Plan() {
           </p>
           <PlanCard
             imageSrc={basicPlan}
-            imageAlt="basicPlan"
+            imageAlt="症状改善プラン：膝まわりを施術している様子"
             title="症状改善プラン"
             firstPlan="初回 60分 9,800円 / 90分 12,000円"
             standardPlan="通常 60分 12,000円 / 90分 15,000円"
@@ -67,7 +67,7 @@ export default function Plan() {
           <div style={{ padding: '10px 0px' }} />
           <PlanCard
             imageSrc={trainingPlan}
-            imageAlt="trainingPlan"
+            imageAlt="トレーニングプラン：体幹の動きを指導している様子"
             title="トレーニングプラン"
             firstPlan="初回 60分 9,800円 / 90分 12,000円"
             standardPlan="通常 60分 12,000円 / 90分 15,000円"
@@ -78,7 +78,7 @@ export default function Plan() {
           <div style={{ padding: '10px 0px' }} />
           <PlanCard
             imageSrc={beautyPlan}
-            imageAlt="beautyPlan"
+            imageAlt="美容プラン：うつ伏せで背中をケアしている様子"
             title="美容プラン"
             firstPlan="通常 90分 18,000円"
             standardPlan=""

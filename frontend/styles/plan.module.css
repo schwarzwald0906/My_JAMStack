@@ -48,3 +48,10 @@
     opacity: 0.85;
   }
 }
+
+/* 見出しではない導入文（以前は h3 で表示していた） */
+.lead {
+  padding: 10px 0;
+  font-size: var(--heading3);
+  color: var(--brown-text);
+}

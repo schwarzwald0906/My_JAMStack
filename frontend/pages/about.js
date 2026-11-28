@@ -32,7 +32,7 @@ export default function About() {
         </figure>
         <div className={styles.hero}>
           <div className={styles.rectangle}>
-            <p className={styles.title}>Vision</p>
+            <h1 className={styles.title}>Vision</h1>
             <p className={styles.subtitle}>
               {['根本治療で、100年先まで動ける体へ']}
             </p>
@@ -43,7 +43,7 @@ export default function About() {
           <PostBody>
             <AboutCard
               imageSrc={about1}
-              imageAlt="about1"
+              imageAlt="夕日の中でバスケットボールのシュートを打つ人"
               title="幼少期"
               content={[
                 '私は小学校3年生の時、バスケを始めました。周りには多くの友人がスポーツ障害を抱えていた中、私も中学校の頃に膝や腰を痛め、治療を繰り返す生活を送っていました。',
@@ -56,7 +56,7 @@ export default function About() {
             />
             <AboutCard
               imageSrc={about2}
-              imageAlt="about2"
+              imageAlt="リハビリ病院の訓練室"
               title="リハビリ病院で働く"
               content={[
                 'その後、私は専門病院で理学療法士として働き始めます。しかし、同じ治療でも効果が出る人と出ない人がいることに気づきました。私自身も、治療をしてもすぐに元に戻ってしまうような気休め的な治療に疑問を持ちました。',
@@ -68,7 +68,7 @@ export default function About() {
             />
             <AboutCard
               imageSrc={about3}
-              imageAlt="about3"
+              imageAlt="施術台の上で脚を施術している様子"
               title="転機"
               content={[
                 'そこで私は、身体をもっと細かく把握するための技術を磨くことを決意します。',
@@ -79,7 +79,7 @@ export default function About() {
             />
             <AboutCard
               imageSrc={about4}
-              imageAlt="about4"
+              imageAlt="FLUXUS LOCUS の施術室"
               title="開業へ"
               content={[
                 '喜びを共有する一方で、こんな思いも芽生えました。',

@@ -37,11 +37,15 @@ export default function Home() {
       </figure>
       <div className={styles.hero}>
         <div className={styles.rectangle}>
-          <h4 className={styles.textBlack}>
-            {['本気で治したい方のみ、お越しください', <br />]}
+          <h1 className={styles.textBlack}>
+            {['本気で治したい方のみ、お越しください', <br key="br1" />]}
             <span className={styles.textPink}>理学療法士</span>
-            {['の私が施術します', <br />, '完治するまで必ずお付きあいします']}
-          </h4>
+            {[
+              'の私が施術します',
+              <br key="br2" />,
+              '完治するまで必ずお付きあいします',
+            ]}
+          </h1>
           <p className={styles.name}>
             {['横浜・桜木町徒歩5分', <br />]}
             <span className={styles.textPink}>理学療法士</span>　行之内真人
@@ -51,9 +55,9 @@ export default function Home() {
 
       <div style={{ backgroundColor: 'var(--light-pink)' }}>
         <Container>
-          <h3 className={utilStyles.center}>
+          <h2 className={utilStyles.center}>
             このようなお悩みはありませんか？
-          </h3>
+          </h2>
           <CheckBox msg="肩こり・腰痛がどこに行っても良くならない" />
           <CheckBox msg="痛み止めやその場しのぎのマッサージはもう嫌だ" />
           <CheckBox msg="痛み・しびれから歩くのも生活するのもつらい" />
@@ -65,7 +69,7 @@ export default function Home() {
       </div>
       <div style={{ backgroundColor: 'var(--light-gray)' }}>
         <Container>
-          <h4>
+          <p className={styles.lead}>
             {[
               '当院では、アメリカの整体医学を取り入れ',
               <br />,
@@ -73,7 +77,7 @@ export default function Home() {
               <br />,
               'その場しのぎの対症療法は、一切行いません',
             ]}
-          </h4>
+          </p>
           <Title digit={1} msg="他院では痛みが完治しなかったお客様" />
           <p>
             {[
@@ -120,9 +124,9 @@ export default function Home() {
 
       <div style={{ backgroundColor: 'var(--light-pink)' }}>
         <Container>
-          <h3 className={utilStyles.center}>
+          <h2 className={utilStyles.center}>
             FLUXUS LOCUSで人生が変わったお客様
-          </h3>
+          </h2>
           <SlideShow />
           <div className="container mx-auto py-4">
             <ImageGrid />
@@ -133,30 +137,30 @@ export default function Home() {
       <Profile />
       <div style={{ backgroundColor: 'var(--light-gray)' }}>
         <Container>
-          <h3 className={utilStyles.center}>施術の流れ</h3>
+          <h2 className={utilStyles.center}>施術の流れ</h2>
           <PostBody>
             <div className={styles.gridContainer}>
               <TopCard
                 imageSrc={cureStep2}
-                imageAlt="cureStep2"
+                imageAlt="カウンセリングでお話を伺っている様子"
                 title="カウンセリング"
                 content="生活習慣や現在に至るまで身体に積み重なったダメージなどから、身体の不調の発生原因を分析します。他院ではここまで細かく聞かれたことが無いと驚かれます。"
               />
               <TopCard
                 imageSrc={cureStep3}
-                imageAlt="cureStep3"
+                imageAlt="座った姿勢で肩まわりを触診している様子"
                 title="触診"
                 content="身体の不調が生じている部位や発生原因と考えられる部位を、血管や神経まで 身体の最深部まで触診して、異常を発している部位を特定します。 "
               />
               <TopCard
                 imageSrc={cureStep4}
-                imageAlt="cureStep4"
+                imageAlt="施術台で施術している様子"
                 title="施術"
                 content="ゆがみの原因部位を調整し、痛みや不調を改善します。その場で変化や効果を実感していただけます。"
               />
               <TopCard
                 imageSrc={cureStep5}
-                imageAlt="cureStep5"
+                imageAlt="今後の計画を説明している様子"
                 title="今後の説明（希望者のみ）"
                 content="身体に起きている問題を解決するためには他にどこのアプローチが 必要か、どのくらい期間がかかるかの計画を希望者にのみ説明します。 "
               />

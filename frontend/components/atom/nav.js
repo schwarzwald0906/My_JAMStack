@@ -27,11 +27,17 @@ export default function Nav() {
         `}</style>
       )}
 
-      <button className={styles.btn} onClick={toggleNav}>
+      <button
+        className={styles.btn}
+        onClick={toggleNav}
+        aria-label={navIsOpen ? 'メニューを閉じる' : 'メニューを開く'}
+        aria-expanded={navIsOpen}
+        aria-controls="global-nav-list"
+      >
         <span className={styles.bar}></span>
       </button>
 
-      <ul className={styles.list}>
+      <ul className={styles.list} id="global-nav-list">
         <li>
           <Link legacyBehavior href="/">
             <a onClick={closeNav}>ホーム</a>

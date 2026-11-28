@@ -12,7 +12,7 @@ export default function Footer() {
         <figure className={styles.image}>
           <Image
             src={icon}
-            alt="icon"
+            alt="FLUXUS LOCUS ロゴ"
             layout="fixed"
             width={150}
             height={150}

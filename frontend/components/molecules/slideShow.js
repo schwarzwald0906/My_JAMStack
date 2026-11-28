@@ -22,7 +22,7 @@ export default function SlideShow() {
           <div key={index}>
             <img
               src={image}
-              alt={`Slide ${index + 1}`}
+              alt={`お客様の声（手書きの感想ボードを持ったお客様と院長）${index + 1}`}
               // style={{ width: '25%', objectFit: 'contain' }}
             />
           </div>
