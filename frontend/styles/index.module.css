@@ -14,7 +14,6 @@
   .hero {
     top: 95%;
     height: 84px;
-    -webkit-text-stroke: 1px #707070;
   }
 }
 
@@ -30,7 +29,7 @@
   left: 0;
   width: 100%;
   padding: 20px 160px 20px 160px;
-  background-color: rgba(255, 253, 253, 0.75);
+  background-color: rgba(255, 253, 253, 0.9);
   color: #fff;
 }
 
@@ -45,17 +44,16 @@
   font-size: var(--small-heading2);
   font-family: 'Noto Sans CJK JP', sans-serif;
   font-weight: 400;
-  -webkit-text-stroke: 1px #686868;
 }
 
 .name {
   font-size: var(--small-heading3);
-  -webkit-text-stroke: 1px #686868;
   text-align: right;
 }
 
 .textPink {
-  -webkit-text-stroke: 1px var(--light-yellow);
+  /* 縁取りの代わりに文字色で強調する */
+  color: var(--dark-yellow-text);
 }
 
 .gridContainer {

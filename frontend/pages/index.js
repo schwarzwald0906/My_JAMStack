@@ -128,9 +128,7 @@ export default function Home() {
             FLUXUS LOCUSで人生が変わったお客様
           </h2>
           <SlideShow />
-          <div className="container mx-auto py-4">
-            <ImageGrid />
-          </div>
+          <ImageGrid />
           <div />
         </Container>
       </div>
