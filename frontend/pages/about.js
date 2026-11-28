@@ -55,8 +55,8 @@ export default function About() {
   return (
     <>
       <Meta
-        pageTitle="FLUXUS LOCUSについて"
-        pageDesc="理学療法士 行之内真人のビジョンと創業ストーリー"
+        pageTitle="理学療法士 行之内真人について"
+        pageDesc="横浜・桜木町の整体 FLUXUS LOCUS について。理学療法士 行之内真人が、根本治療で「100年先まで動ける体」を目指す理由と創業のストーリーをご紹介します。"
       />
 
       <section className={ui.heroShort}>

@@ -47,3 +47,15 @@ for (const file of files) {
     )}KB`
   )
 }
+
+// SNS でシェアされたときの画像（og:image）。推奨サイズ 1200×630 の JPEG に切り出す
+const OG_SRC = path.join(SRC, 'topPage/home-eyecatch.jpg')
+const OG_OUT = 'public/og-image.jpg'
+await sharp(OG_SRC)
+  .rotate()
+  .resize({ width: 1200, height: 630, fit: 'cover' })
+  .jpeg({ quality: 80, mozjpeg: true })
+  .toFile(OG_OUT)
+console.log(
+  `og-image.jpg  ${Math.round((await fs.stat(OG_OUT)).size / 1024)}KB`
+)

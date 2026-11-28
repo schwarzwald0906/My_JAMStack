@@ -47,7 +47,7 @@ export default function Access() {
     <>
       <Meta
         pageTitle="アクセス"
-        pageDesc="所在地・営業時間及び桜木町駅からの道順"
+        pageDesc="FLUXUS LOCUS へのアクセス。JR 桜木町駅 新南口から徒歩5分、みなとみらい線 馬車道駅からも徒歩圏内。住所・営業時間・定休日と、駅からの道順を写真付きでご案内します。"
       />
       <PageIntro
         eyebrow="ACCESS"

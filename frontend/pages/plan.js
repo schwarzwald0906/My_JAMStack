@@ -141,7 +141,10 @@ function PriceTable({ name, prices }) {
 export default function Plan() {
   return (
     <>
-      <Meta pageTitle="プラン・料金" pageDesc="施術プランと料金のご案内" />
+      <Meta
+        pageTitle="プラン・料金"
+        pageDesc="症状改善プラン・トレーニングプラン・美容プランのご案内。腰痛・肩こり・膝の痛みからスポーツのパフォーマンス向上まで、理学療法士が目的に合わせて施術します。"
+      />
       <section className={ui.heroShort}>
         <div className={ui.heroText}>
           <div className={ui.heroTextInner}>
