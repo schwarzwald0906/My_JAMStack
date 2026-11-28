@@ -3,7 +3,7 @@
 // microCMS は呼ばないので API キーは不要
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { buildSitemap, htmlFileToPath } from '../lib/seo.js'
+import { buildSitemap, htmlFileToPath } from '../lib/seo.mjs'
 
 const OUT = 'out'
 // lib/constants.js の siteMeta.siteUrl と同じ値（constants.js はエイリアス import の都合で Node から読めない）

@@ -11,7 +11,7 @@ import {
   htmlFileToPath,
   localBusinessJsonLd,
   websiteJsonLd,
-} from './seo.js'
+} from './seo.mjs'
 
 const siteMeta = {
   siteName: 'FLUXUS LOCUS',
