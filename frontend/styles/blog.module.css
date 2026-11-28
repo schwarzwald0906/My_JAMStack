@@ -1,7 +1,11 @@
 /* ブログ（一覧・記事）の共通スタイル */
 
 /* ===== 2 列（本文 + サイドバー） ===== */
+/* 幅は共通の container から受け継ぐ。
+   className で container と並べると、container の padding（0 24px）が
+   ここの上下の余白を打ち消してしまうため、composes で先に読み込ませる */
 .layout {
+  composes: container from 'styles/ui.module.css';
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -242,7 +246,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  /* 元の写真は人物が右寄りで、上端に暗い帯がある。
+     顔を中心に 1.7 倍に寄せて円の真ん中に置き、上端の帯が入らないようにする */
+  object-position: 50% 40%;
+  transform: translate(-24%, 21%) scale(1.7);
 }
 
 .profileName {

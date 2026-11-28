@@ -50,7 +50,7 @@ export default function Post({
         </nav>
       </div>
 
-      <div className={`${ui.container} ${styles.layout}`}>
+      <div className={styles.layout}>
         <article className={styles.article}>
           <header className={styles.articleHead}>
             {category && (
