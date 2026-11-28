@@ -3,11 +3,12 @@ import Link from 'next/link'
 import ui from 'styles/ui.module.css'
 import styles from 'styles/plan.module.css'
 import Meta from 'components/templates/meta'
-import PageIntro from 'components/ui/pageIntro'
 import SectionHeading from 'components/ui/sectionHeading'
 import CtaBand from 'components/ui/ctaBand'
 import { contact } from 'lib/constants'
 
+// 冒頭の写真は、以前アクセスページで使っていたもの
+import planEyeCatch from 'public/images/access/access-eyecatch.webp'
 import basicPlan from 'public/images/plan/basicPlan.webp'
 import trainingPlan from 'public/images/plan/trainingPlan.webp'
 import beautyPlan from 'public/images/plan/beautyPlan.webp'
@@ -75,15 +76,102 @@ const symptoms = [
 
 const yen = (n) => n.toLocaleString('ja-JP')
 
+const DURATIONS = [60, 90]
+
+// カードの料金：行が「初回／通常」、列が「60分／90分」の小さな表。
+// 初回は色を付け、同じ時間の通常料金との差額（おトクな額）を添える
+function PriceTable({ name, prices }) {
+  const durations = DURATIONS.filter(
+    (d) => prices[`first${d}`] || prices[`normal${d}`]
+  )
+  const rows = [
+    { key: 'first', label: '初回' },
+    { key: 'normal', label: '通常' },
+  ].filter(({ key }) => durations.some((d) => prices[`${key}${d}`]))
+
+  return (
+    <table className={styles.priceTable}>
+      <caption className="sr-only">{name}の料金</caption>
+      <thead>
+        <tr>
+          <td />
+          {durations.map((d) => (
+            <th key={d} scope="col">
+              {d}分
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ key, label }) => (
+          <tr
+            key={key}
+            className={key === 'first' ? styles.firstRow : undefined}
+          >
+            <th scope="row">
+              {key === 'first' ? (
+                <span className={styles.firstBadge}>{label}</span>
+              ) : (
+                label
+              )}
+            </th>
+            {durations.map((d) => {
+              const price = prices[`${key}${d}`]
+              const normal = prices[`normal${d}`]
+              const saving = key === 'first' && normal ? normal - price : 0
+              return (
+                <td key={d}>
+                  {price ? (
+                    <>
+                      <span className={styles.price}>
+                        <b>{yen(price)}</b>円
+                      </span>
+                      {saving > 0 && (
+                        <span className={styles.saving}>
+                          {yen(saving)}円おトク
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <span aria-label="なし">—</span>
+                  )}
+                </td>
+              )
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 export default function Plan() {
   return (
     <>
       <Meta pageTitle="プラン・料金" pageDesc="施術プランと料金のご案内" />
-      <PageIntro
-        eyebrow="PLAN"
-        title="プラン・料金"
-        lead="あなたの希望や悩みに合わせた効果的なケアと運動指導で、健康な生活をサポートします。"
-      />
+      <section className={ui.heroShort}>
+        <div className={ui.heroText}>
+          <div className={ui.heroTextInner}>
+            <span className={ui.eyebrow} aria-hidden="true">
+              PLAN
+            </span>
+            <h1 className={ui.pageTitle}>プラン・料金</h1>
+            <p className={ui.lead}>
+              あなたの希望や悩みに合わせた効果的なケアと運動指導で、健康な生活をサポートします。
+            </p>
+          </div>
+        </div>
+        <div className={ui.heroImage}>
+          <Image
+            src={planEyeCatch}
+            alt="FLUXUS LOCUS の院内"
+            fill
+            priority
+            placeholder="blur"
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+        </div>
+      </section>
 
       <section className={styles.plans}>
         <div className={`${ui.container} ${styles.plansInner}`}>
@@ -115,18 +203,7 @@ export default function Plan() {
                     <p className={styles.target}>{p.target}</p>
                     <h2 className={styles.planName}>{p.name}</h2>
                   </div>
-                  <dl className={styles.prices}>
-                    {PRICE_COLUMNS.filter(({ key }) => p.prices[key]).map(
-                      ({ key, label }) => (
-                        <div key={key}>
-                          <dt>{label}</dt>
-                          <dd>
-                            <b>{yen(p.prices[key])}</b>円
-                          </dd>
-                        </div>
-                      )
-                    )}
-                  </dl>
+                  <PriceTable name={p.name} prices={p.prices} />
                   <p className={styles.desc}>{p.desc}</p>
                   <a className={ui.primary} href={contact.reserveUrl}>
                     このプランで予約する

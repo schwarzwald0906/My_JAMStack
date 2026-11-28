@@ -88,7 +88,7 @@
 }
 
 .quote p {
-  font-size: 1.0625rem;
+  font-size: var(--fs-body-l);
   font-weight: 700;
   line-height: 1.8;
   color: var(--brand-dark);

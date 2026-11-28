@@ -245,7 +245,7 @@
 
 .ctaTitle {
   color: #fff;
-  font-size: 1.625rem;
+  font-size: var(--fs-h2);
 }
 
 .ctaNote {
@@ -291,12 +291,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 4px;
   background: var(--brand-text);
   color: #fff;
-  font-size: 1rem;
+  font-size: var(--fs-body-l);
   font-weight: 700;
   line-height: 1;
 }

@@ -25,7 +25,7 @@
 }
 
 .notice p {
-  font-size: 1.0625rem;
+  font-size: var(--fs-body-l);
   font-weight: 700;
   line-height: 1.7;
   color: var(--heading);
@@ -83,42 +83,101 @@
 }
 
 .planName {
-  font-size: 1.375rem;
+  font-size: var(--fs-xl);
 }
 
-.prices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.prices > div {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 12px;
-  border-radius: 6px;
-  background: var(--bg-soft);
+/* ===== カードの料金表（初回／通常 × 60分／90分） ===== */
+.priceTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   line-height: 1.4;
 }
 
-.prices dt {
-  font-size: 0.75rem;
+.priceTable th,
+.priceTable td {
+  padding: 10px 12px;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.priceTable thead th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg-soft);
+  font-size: var(--fs-caption);
+  font-weight: 700;
   color: var(--muted);
 }
 
-.prices dd {
-  font-size: var(--fs-small);
+.priceTable thead td {
+  background: var(--bg-soft);
 }
 
-.prices b {
+.priceTable tbody th {
+  width: 4.5em;
+  text-align: left;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.priceTable tbody tr + tr > * {
+  border-top: 1px solid var(--line);
+}
+
+/* 初回の行：薄い黄色で目立たせる */
+.firstRow > * {
+  background: #fff8e6;
+}
+
+.firstBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-text);
+  color: #fff;
+  font-size: var(--fs-tiny);
+}
+
+.price {
+  display: block;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.price b {
   margin-right: 2px;
-  font-size: 1.25rem;
+  font-size: var(--fs-xl);
   color: var(--heading);
+}
+
+.firstRow .price b {
+  color: var(--brand-dark);
+}
+
+/* 通常の行は少し控えめに */
+.priceTable tbody tr:not(.firstRow) .price b {
+  font-size: var(--fs-h4);
+  color: var(--text);
+}
+
+.saving {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
 }
 
 .desc {
   flex: 1;
-  font-size: 0.9375rem;
+  font-size: var(--fs-body-s);
   line-height: 1.8;
 }
 
@@ -200,7 +259,7 @@
   border-radius: 10px;
   background: #fff;
   color: var(--brand);
-  font-size: 1.375rem;
+  font-size: var(--fs-xl);
   transition: box-shadow 0.2s;
 }
 
@@ -220,7 +279,7 @@
 }
 
 .offerName {
-  font-size: 1.25rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   color: var(--heading);
 }
@@ -245,7 +304,7 @@
   }
 
   .notice p {
-    font-size: 0.9375rem;
+    font-size: var(--fs-body-s);
   }
 
   .cards {

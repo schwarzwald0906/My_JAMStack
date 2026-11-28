@@ -36,7 +36,7 @@
 }
 
 .strong {
-  font-size: 1.25rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -103,7 +103,7 @@
 
 .routeItem p {
   padding: 16px 18px 20px;
-  font-size: 0.9375rem;
+  font-size: var(--fs-body-s);
   line-height: 1.8;
 }
 

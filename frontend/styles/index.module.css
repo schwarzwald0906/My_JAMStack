@@ -65,7 +65,7 @@
 
   .worries li {
     padding: 12px 14px;
-    font-size: 0.9375rem;
+    font-size: var(--fs-body-s);
   }
 
   .checkIcon {
@@ -84,7 +84,7 @@
 
 .message p {
   color: #fff;
-  font-size: 1.25rem;
+  font-size: var(--fs-xl);
   font-weight: 500;
   line-height: 2;
   text-align: center;
@@ -106,10 +106,18 @@
 }
 
 /* ===== こんな方が通われています ===== */
+/* 1 と 2 を同じ 1040px の列に入れ、見出しの左端をそろえる */
 .features {
   display: flex;
   flex-direction: column;
   gap: 64px;
+}
+
+.feature,
+.featureSplit {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
 .feature {
@@ -122,9 +130,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: 100%;
   max-width: var(--text-width);
-  margin: 0 auto;
 }
 
 .featureTitle {
@@ -139,13 +145,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 40px;
-  max-width: 1040px;
-  margin: 0 auto;
 }
 
 .featureSplit .featureText {
   flex: 999 1 520px;
-  margin: 0;
 }
 
 .stat {
@@ -246,7 +249,7 @@
 }
 
 .quote {
-  font-size: 1.375rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   line-height: 1.7;
   color: var(--heading);
@@ -255,7 +258,7 @@
 .profileName {
   display: flex;
   flex-direction: column;
-  font-size: 1.125rem;
+  font-size: var(--fs-h4);
   font-weight: 700;
   line-height: 1.5;
 }
@@ -284,7 +287,7 @@
   }
 
   .quote {
-    font-size: 1.125rem;
+    font-size: var(--fs-h4);
   }
 
   .profileLink {
@@ -329,14 +332,14 @@
 }
 
 .stepNo {
-  font-size: 0.75rem;
+  font-size: var(--fs-tiny);
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--brand-text);
 }
 
 .stepTitle {
-  font-size: 1.125rem;
+  font-size: var(--fs-h4);
 }
 
 @media (max-width: 1023px) {
@@ -366,6 +369,6 @@
   }
 
   .stepTitle {
-    font-size: 1.0625rem;
+    font-size: var(--fs-body-l);
   }
 }
