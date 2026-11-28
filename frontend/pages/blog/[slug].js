@@ -42,12 +42,12 @@ export default function Post({
             sizes="(min-width:1152px) 1152px,100vw"
             priority
             placeholder="blur"
-            blurDataURL="{eyecatch.blurDataURL}"
+            blurDataURL={eyecatch.blurDataURL}
           />
         </figure>
         <TwoColumn>
           <TwoColumnMain>
-            <PostBody>
+            <PostBody variant="article">
               <ConvertBody contentHTML={content} />
             </PostBody>
           </TwoColumnMain>

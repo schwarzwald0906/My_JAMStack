@@ -20,3 +20,73 @@
   padding: revert;
   list-style: revert;
 }
+
+/* ===== ブログ記事本文（PostBody variant="article"）===== */
+
+.article p {
+  font-size: var(--body);
+  line-height: 1.9;
+}
+
+.article h1,
+.article h2,
+.article h3,
+.article h4 {
+  font-family: 'Noto Sans CJK JP', sans-serif;
+  font-weight: 400;
+  color: var(--brown-text);
+  line-height: 1.5;
+}
+
+.article h2 {
+  --stack-space: 2.5em;
+}
+
+/* 本文中の見出し 1 は記事タイトルと重なるため、見出し 2 と同じ見た目にする */
+.article h1,
+.article h2 {
+  font-size: var(--heading2);
+  padding: 0.5em 0.75em;
+  border-left: 4px solid var(--brown);
+  background-color: var(--light-gray);
+}
+
+.article h3 {
+  font-size: var(--heading3);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--brown);
+}
+
+.article h4 {
+  font-size: var(--heading4);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.article h4::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.6em;
+  height: 2px;
+  background-color: var(--brown);
+}
+
+.article h1 + *,
+.article h4 + * {
+  --stack-space: 0.8em;
+}
+
+/* YouTube などの埋め込み（width="560" 固定）をスマホの画面幅に収める */
+.article iframe {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* microCMS が付けるインラインの color（#0d0d0d など）より優先させるため !important を使う */
+.article a {
+  color: var(--accent) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
