@@ -145,9 +145,11 @@ export default function Home() {
             </p>
             <p className={ui.name}>理学療法士　行之内 真人</p>
             <div className={ui.buttons}>
-              <a className={ui.primary} href={contact.reserveUrl}>
-                WEB予約する
-              </a>
+              {/* WEB予約 はヘッダー（PC）と画面下のボタン（スマホ）に常にあるので、
+                  ここでは療法士の紹介へ案内する */}
+              <Link className={ui.primary} href="/about">
+                療法士紹介を読む
+              </Link>
               <a className={`${ui.secondary} ${styles.pcOnly}`} href="#flow">
                 施術の流れを見る
               </a>

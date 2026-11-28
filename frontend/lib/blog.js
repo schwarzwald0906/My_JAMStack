@@ -2,7 +2,7 @@
 import { convert } from 'html-to-text'
 import { getPlaiceholder } from 'plaiceholder'
 import { eyecatchLocal } from 'lib/constants'
-import { getAllPosts } from 'lib/api'
+import { getAllPosts, getAllSlugs } from 'lib/api'
 import { POSTS_PER_PAGE } from 'lib/blogConfig'
 
 const EXCERPT_LENGTH = 80
@@ -85,5 +85,21 @@ export async function getBlogPageProps(page) {
   if (page < 1 || page > totalPages) return { notFound: true }
   const start = (page - 1) * POSTS_PER_PAGE
   const posts = await toPostSummaries(all.slice(start, start + POSTS_PER_PAGE))
-  return { props: { posts, page, totalPages } }
+  // 1 ページ目は一覧そのものが新着なので、サイドバーの新着記事は 2 ページ目から
+  const recentPosts =
+    page === 1 ? [] : await getRecentPosts(posts.map((p) => p.slug))
+  return { props: { posts, page, totalPages, recentPosts } }
+}
+
+// サイドバーの「新着記事」（いま一覧に出ている記事は除く）
+export async function getRecentPosts(excludeSlugs = [], limit = 3) {
+  const all = await getAllSlugs()
+  return all
+    .filter(({ slug }) => !excludeSlugs.includes(slug))
+    .slice(0, limit)
+    .map(({ slug, title, eyecatch }) => ({
+      slug,
+      title,
+      eyecatch: eyecatch ? { url: eyecatch.url } : null,
+    }))
 }

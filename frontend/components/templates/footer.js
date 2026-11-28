@@ -30,7 +30,7 @@ export default function Footer() {
         </dl>
         <ul className={styles.links}>
           <li>
-            <Link href="/about">FLUXUS LOCUSについて</Link>
+            <Link href="/about">療法士紹介</Link>
           </li>
           <li>
             <Link href="/plan">プラン・料金</Link>

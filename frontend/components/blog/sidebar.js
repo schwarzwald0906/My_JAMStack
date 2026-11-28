@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from 'styles/blog.module.css'
 import ui from 'styles/ui.module.css'
-import { contact } from 'lib/constants'
 import { FILTER_CATEGORIES } from 'lib/blogConfig'
 import profileImage from 'public/images/topPage/profile.webp'
 
@@ -24,12 +23,9 @@ export default function Sidebar({ recentPosts = [] }) {
         <p className={styles.profileText}>
           横浜・桜木町駅から徒歩5分の整体院 FLUXUS LOCUS で施術しています。
         </p>
-        <a
-          className={`${ui.primary} ${styles.block}`}
-          href={contact.reserveUrl}
-        >
-          WEB予約
-        </a>
+        <Link className={`${ui.secondary} ${styles.block}`} href="/about">
+          療法士紹介を読む
+        </Link>
       </section>
 
       <section className={styles.widget}>

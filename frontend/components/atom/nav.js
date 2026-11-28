@@ -6,7 +6,7 @@ import { contact } from 'lib/constants'
 
 const items = [
   { href: '/', label: 'ホーム' },
-  { href: '/about', label: 'FLUXUS LOCUSについて' },
+  { href: '/about', label: '療法士紹介' },
   { href: '/plan', label: 'プラン・料金' },
   { href: '/access', label: 'アクセス' },
   { href: '/blog', label: 'ブログ' },
