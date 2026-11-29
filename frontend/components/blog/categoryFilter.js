@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import styles from 'styles/blog.module.css'
-import { FILTER_CATEGORIES } from 'lib/blogConfig'
 
-export default function CategoryFilter({ current = null }) {
-  const items = [{ slug: null, name: 'すべて' }, ...FILTER_CATEGORIES]
+export default function CategoryFilter({ categories = [], current = null }) {
+  const items = [{ slug: null, name: 'すべて' }, ...categories]
   return (
     <nav className={styles.filter} aria-label="カテゴリーで絞り込み">
       {items.map(({ slug, name }) => (

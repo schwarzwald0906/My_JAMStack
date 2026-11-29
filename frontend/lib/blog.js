@@ -2,7 +2,7 @@
 import { convert } from 'html-to-text'
 import { getPlaiceholder } from 'plaiceholder'
 import { eyecatchLocal } from 'lib/constants'
-import { getAllPosts, getAllSlugs } from 'lib/api'
+import { getAllCategories, getAllPosts, getAllSlugs } from 'lib/api'
 import { POSTS_PER_PAGE } from 'lib/blogConfig'
 
 const EXCERPT_LENGTH = 80
@@ -88,7 +88,8 @@ export async function getBlogPageProps(page) {
   // 1 ページ目は一覧そのものが新着なので、サイドバーの新着記事は 2 ページ目から
   const recentPosts =
     page === 1 ? [] : await getRecentPosts(posts.map((p) => p.slug))
-  return { props: { posts, page, totalPages, recentPosts } }
+  const categories = await getCategoryLinks()
+  return { props: { posts, page, totalPages, recentPosts, categories } }
 }
 
 // サイドバーの「新着記事」（いま一覧に出ている記事は除く）
@@ -102,4 +103,10 @@ export async function getRecentPosts(excludeSlugs = [], limit = 3) {
       title,
       eyecatch: eyecatch ? { url: eyecatch.url } : null,
     }))
+}
+
+// 一覧の絞り込みとサイドバーに出すカテゴリー（microCMS の大カテゴリーすべて）
+export async function getCategoryLinks() {
+  const categories = (await getAllCategories()) ?? []
+  return categories.map(({ slug, name }) => ({ slug, name }))
 }
