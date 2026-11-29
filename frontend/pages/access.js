@@ -82,7 +82,6 @@ export default function Access() {
               allowFullScreen
             />
             <figcaption>
-              <span>横浜市中区太田町6丁目86 Opa Rivage 705</span>
               <a
                 href={contact.mapUrl}
                 target="_blank"

@@ -2,13 +2,20 @@ import Meta from 'components/templates/meta'
 import { categoryDesc } from 'lib/blogConfig'
 import PostList from 'components/blog/postList'
 import { getAllCategories, getAllPostsByCategory } from 'lib/api'
-import { getRecentPosts, toPostSummaries } from 'lib/blog'
+import { getCategoryLinks, getRecentPosts, toPostSummaries } from 'lib/blog'
 
-export default function Category({ name, slug, posts, recentPosts }) {
+export default function Category({
+  name,
+  slug,
+  posts,
+  recentPosts,
+  categories,
+}) {
   return (
     <>
       <Meta pageTitle={`${name}の記事`} pageDesc={categoryDesc(name)} />
       <PostList
+        categories={categories}
         title={name}
         posts={posts}
         recentPosts={recentPosts}
@@ -32,5 +39,8 @@ export async function getStaticProps(context) {
   const cat = allCats.find(({ slug }) => slug === catSlug)
   const posts = await toPostSummaries(await getAllPostsByCategory(cat.id))
   const recentPosts = await getRecentPosts(posts.map((p) => p.slug))
-  return { props: { name: cat.name, slug: cat.slug, posts, recentPosts } }
+  const categories = await getCategoryLinks()
+  return {
+    props: { name: cat.name, slug: cat.slug, posts, recentPosts, categories },
+  }
 }

@@ -98,8 +98,10 @@
     gap: 8px;
   }
 
-  /* スマホは 1 列なので、最後の項目も他と同じ全幅に戻す */
+  /* スマホは 1 列なので、最後の項目も他と同じ全幅に戻す。
+     中央寄せ（center）のままだと文字の長さに縮むので stretch に戻す */
   .worries li:last-child:nth-child(odd) {
+    justify-self: stretch;
     width: auto;
   }
 

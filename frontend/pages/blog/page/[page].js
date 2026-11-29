@@ -4,11 +4,18 @@ import { getAllPosts } from 'lib/api'
 import { BLOG_DESC, BLOG_LEAD, POSTS_PER_PAGE } from 'lib/blogConfig'
 import { getBlogPageProps } from 'lib/blog'
 
-export default function BlogPage({ posts, page, totalPages, recentPosts }) {
+export default function BlogPage({
+  posts,
+  page,
+  totalPages,
+  recentPosts,
+  categories,
+}) {
   return (
     <>
       <Meta pageTitle={`ブログ一覧（${page}ページ目）`} pageDesc={BLOG_DESC} />
       <PostList
+        categories={categories}
         title="ブログ"
         lead={BLOG_LEAD}
         posts={posts}

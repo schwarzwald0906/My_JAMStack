@@ -15,6 +15,7 @@ export default function PostList({
   page = 1,
   totalPages = 1,
   recentPosts = [],
+  categories = [],
 }) {
   return (
     <div className={styles.layout}>
@@ -23,7 +24,9 @@ export default function PostList({
           <h1 className={ui.pageTitle}>{title}</h1>
           {lead && <p className={styles.listLead}>{lead}</p>}
         </div>
-        {showFilter && <CategoryFilter current={currentCategory} />}
+        {showFilter && (
+          <CategoryFilter categories={categories} current={currentCategory} />
+        )}
         {posts.length > 0 ? (
           <div className={styles.cards}>
             {posts.map((post, i) => (
@@ -35,7 +38,7 @@ export default function PostList({
         )}
         <Pager current={page} total={totalPages} />
       </div>
-      <Sidebar recentPosts={recentPosts} />
+      <Sidebar categories={categories} recentPosts={recentPosts} />
     </div>
   )
 }

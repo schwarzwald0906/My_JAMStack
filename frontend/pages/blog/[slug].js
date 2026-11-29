@@ -13,7 +13,13 @@ import { eyecatchLocal, contact, siteMeta } from 'lib/constants'
 import { blogPostingJsonLd, breadcrumbJsonLd } from 'lib/seo'
 import { getPlaiceholder } from 'plaiceholder'
 import { prevNextPost } from 'lib/prevNextPost'
-import { hasManualToc, makeExcerpt, makeToc, splitIntro } from 'lib/blog'
+import {
+  getCategoryLinks,
+  hasManualToc,
+  makeExcerpt,
+  makeToc,
+  splitIntro,
+} from 'lib/blog'
 
 export default function Post({
   slug,
@@ -29,6 +35,7 @@ export default function Post({
   nextPost,
   recentPosts,
   relatedPosts,
+  categories,
 }) {
   return (
     <>
@@ -181,7 +188,7 @@ export default function Post({
           </nav>
         </article>
 
-        <Sidebar recentPosts={recentPosts} />
+        <Sidebar categories={categories} recentPosts={recentPosts} />
       </div>
     </>
   )
@@ -249,6 +256,7 @@ export async function getStaticProps(context) {
       nextPost: { title: nextPost.title, slug: nextPost.slug },
       recentPosts,
       relatedPosts,
+      categories: await getCategoryLinks(),
     },
   }
 }

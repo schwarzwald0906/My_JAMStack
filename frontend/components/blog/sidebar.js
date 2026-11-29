@@ -2,10 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from 'styles/blog.module.css'
 import ui from 'styles/ui.module.css'
-import { FILTER_CATEGORIES } from 'lib/blogConfig'
 import profileImage from 'public/images/topPage/profile.webp'
 
-export default function Sidebar({ recentPosts = [] }) {
+export default function Sidebar({ categories = [], recentPosts = [] }) {
   return (
     <aside className={styles.sidebar}>
       <section className={styles.widgetProfile}>
@@ -31,7 +30,7 @@ export default function Sidebar({ recentPosts = [] }) {
       <section className={styles.widget}>
         <h2 className={styles.widgetTitle}>カテゴリー</h2>
         <ul className={styles.catList}>
-          {FILTER_CATEGORIES.map(({ slug, name }) => (
+          {categories.map(({ slug, name }) => (
             <li key={slug}>
               <Link href={`/blog/category/${slug}`}>
                 <span>{name}</span>
